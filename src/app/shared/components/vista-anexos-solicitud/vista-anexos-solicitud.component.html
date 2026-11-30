@@ -1,0 +1,149 @@
+<!-- INTEGRANTES DE LA LÍNEA DE MANDO DE LA SOLICITUD -->
+<div class="vista-seccion">
+  <div class="seccion-titulo">Integrantes de la solicitud @if (integrantes) { <span class="contador">({{ integrantes.length }})</span> }</div>
+  @if (integrantes === null) {
+    <p class="cargando">Cargando integrantes…</p>
+  } @else if (!integrantes.length) {
+    <p class="sin-registros">Sin integrantes registrados.</p>
+  } @else {
+    <div class="personas-grid">
+      @for (integrante of integrantes; track integrante.registro.idHistorialIntegranteSolicitudInfraestructura) {
+        <div class="persona-tarjeta">
+          <button type="button" class="persona-firma" [class.con-imagen]="integrante.firmaUrl" [disabled]="!integrante.firmaUrl"
+                  (click)="abrirImagen(integrante.firmaUrl)" [title]="integrante.firmaUrl ? 'Ver la foto/firma en tamaño completo' : ''">
+            @if (integrante.firmaUrl) {
+              <img [src]="integrante.firmaUrl" alt="Foto/firma del integrante">
+            } @else {
+              <span class="persona-firma-texto">{{ integrante.firmaNoEncontrada ? 'Firma no encontrada' : (integrante.registro.nombreArchivoFotoFirmaIntegranteSolicitudInfraestructura ? 'Cargando…' : 'Sin firma') }}</span>
+            }
+          </button>
+          <div class="persona-datos">
+            <span class="persona-nombre">{{ integrante.registro.gradoIntegranteSolicitudInfraestructura }} {{ nombreCompleto(integrante.registro.nombresIntegranteSolicitudInfraestructura, integrante.registro.primerApellidoIntegranteSolicitudInfraestructura, integrante.registro.segundoApellidoIntegranteSolicitudInfraestructura) }}</span>
+            <span class="persona-cargo">{{ integrante.registro.cargoIntegranteSolicitudInfraestructura || '-' }}</span>
+            <span class="persona-detalle">{{ integrante.registro.unidadMilitarDTO.siglaoAcronimoUnidadMilitar || '-' }} · N.° {{ integrante.registro.numRegHistorialIntegranteSolicitudInfraestructura }}</span>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>
+
+<!-- GERENTES DEL PROYECTO -->
+<div class="vista-seccion">
+  <div class="seccion-titulo">Gerentes del proyecto de la solicitud @if (gerentes) { <span class="contador">({{ gerentes.length }})</span> }</div>
+  @if (gerentes === null) {
+    <p class="cargando">Cargando gerentes del proyecto…</p>
+  } @else if (!gerentes.length) {
+    <p class="sin-registros">Sin gerentes del proyecto registrados.</p>
+  } @else {
+    <div class="personas-grid">
+      @for (gerente of gerentes; track gerente.idGerenteProyectoSolicInfraest) {
+        <div class="persona-tarjeta">
+          <div class="persona-icono" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg>
+          </div>
+          <div class="persona-datos">
+            <span class="persona-nombre">{{ gerente.gradoGerenteProyectoSolicInfraest }} {{ nombreCompleto(gerente.nombresGerenteProyectoSolicInfraest, gerente.primerApellidoGerenteProyectoSolicInfraest, gerente.segundoApellidoGerenteProyectoSolicInfraest) }}</span>
+            <span class="persona-cargo">{{ gerente.cargoActualGerenteProyectoSolicInfraest || '-' }}</span>
+            <span class="persona-detalle">Móvil: {{ gerente.movilGerenteProyectoSolicInfraest || '-' }}</span>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>
+
+<!-- INFORMACIÓN FINANCIERA -->
+<div class="vista-seccion">
+  <div class="seccion-titulo">Información financiera de la solicitud @if (informacionFinanciera) { <span class="contador">({{ informacionFinanciera.length }})</span> }</div>
+  @if (informacionFinanciera === null) {
+    <p class="cargando">Cargando información financiera…</p>
+  } @else if (!informacionFinanciera.length) {
+    <p class="sin-registros">Sin información financiera registrada.</p>
+  } @else {
+    <div class="tabla-contenedor">
+      <table class="tabla-anexos">
+        <thead>
+          <tr>
+            <th>Fuente de financiación</th>
+            <th>Actividad o producto</th>
+            <th>Cantidad</th>
+            <th>Costo unitario</th>
+            <th>Área de intervención</th>
+            <th>Observaciones del presupuesto</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (info of informacionFinanciera; track info.idInformacionFinancieraSolicitudInfraestructura) {
+            <tr>
+              <td>{{ info.tipoFuenteFinanciacionDTO.nombreTipoFuenteFinanciacion || '-' }}</td>
+              <td>{{ info.actividadProductoInfraestructuraDTO.nombreActividadProductoInfraestructura || '-' }}</td>
+              <td>{{ info.cantidadActividadProductoInfraestructura }} {{ info.actividadProductoInfraestructuraDTO.siglaOAcronimoUnidadMedidaActividadProductoInfraestructura }}</td>
+              <td>{{ info.valorCostoUnitarioCapituloProductoInfraestructura || '-' }}</td>
+              <td>{{ info.numeroAreaIntervencionInfraestructura || '-' }} {{ info.nombreUnidadMedidaAreaIntervencionInfraestructura }}</td>
+              <td>{{ info.observacionesPresupuestoInfraestructura || '-' }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>
+
+<!-- DOCUMENTACIÓN ANEXA -->
+<div class="vista-seccion">
+  <div class="seccion-titulo">Documentación anexa de la solicitud @if (documentos) { <span class="contador">({{ documentos.length }})</span> }</div>
+  @if (documentos === null) {
+    <p class="cargando">Cargando documentación anexa…</p>
+  } @else if (!documentos.length) {
+    <p class="sin-registros">Sin documentos anexos registrados.</p>
+  } @else {
+    <ul class="documentos-lista">
+      @for (documento of documentos; track documento.idDocumentacionAnexaSolicInfraest) {
+        <li class="documento-item">
+          <div class="documento-datos">
+            <span class="documento-tipo">{{ documento.tipoDocumentoAnexoSolicInfraestDTO.nombreTipoDocumentoAnexoSolicInfraest || 'Documento' }}</span>
+            <span class="documento-nombre">{{ documento.nombreDocumentoAnexoSolicInfraest }}</span>
+          </div>
+          @if (documento.nombreArchivoDocumentoAnexoSolicInfraest) {
+            <button type="button" class="documento-enlace" [disabled]="abriendoId !== null" (click)="abrirDocumento(documento)"
+                    [title]="'Abrir ' + documento.nombreArchivoDocumentoAnexoSolicInfraest + ' en otra pestaña'">
+              {{ abriendoId === documento.idDocumentacionAnexaSolicInfraest ? 'Abriendo…' : documento.nombreArchivoDocumentoAnexoSolicInfraest }}
+            </button>
+          } @else {
+            <span class="sin-registros">Sin archivo</span>
+          }
+        </li>
+      }
+    </ul>
+    @if (errorDocumento) { <p class="error-archivo">{{ errorDocumento }}</p> }
+  }
+</div>
+
+<!-- FOTOGRAFÍAS ANEXAS -->
+<div class="vista-seccion">
+  <div class="seccion-titulo">Fotografías anexas de la solicitud @if (fotografias) { <span class="contador">({{ totalFotografias }} de {{ fotografias.length }})</span> }</div>
+  @if (fotografias === null) {
+    <p class="cargando">Cargando fotografías anexas…</p>
+  } @else if (!totalFotografias) {
+    <p class="sin-registros">Sin fotografías anexas registradas.</p>
+  } @else {
+    <div class="fotografias-grid">
+      @for (fotografia of fotografias; track fotografia.titulo) {
+        @if (fotografia.nombreArchivo) {
+          <figure class="fotografia-tarjeta">
+            <button type="button" class="fotografia-marco" [disabled]="!fotografia.url" (click)="abrirImagen(fotografia.url)"
+                    [title]="fotografia.url ? 'Ver la fotografía en tamaño completo' : ''">
+              @if (fotografia.url) {
+                <img [src]="fotografia.url" [alt]="fotografia.titulo">
+              } @else {
+                <span class="fotografia-texto">{{ fotografia.noEncontrada ? 'Fotografía no encontrada' : 'Cargando…' }}</span>
+              }
+            </button>
+            <figcaption>{{ fotografia.titulo }}</figcaption>
+          </figure>
+        }
+      }
+    </div>
+  }
+</div>

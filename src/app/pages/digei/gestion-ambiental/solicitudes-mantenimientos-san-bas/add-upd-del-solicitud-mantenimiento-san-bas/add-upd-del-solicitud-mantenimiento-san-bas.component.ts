@@ -54,7 +54,9 @@ export class AddUpdDelSolicitudMantenimientoSaneamientoBasicoComponent implement
     const solicitudInfraestructura = this.solicitudInfraestructuraData;
     this.solicitudesInfraestructurasForm = this.formBuilder.group({
       idSolicitudInfraestructura: [solicitudInfraestructura?.idSolicitudInfraestructura ?? null],
-      codigoRadicadoSolicitudInfraestructura: [solicitudInfraestructura?.codigoRadicadoSolicitudInfraestructura ?? '', Validators.required],
+      //EL CÓDIGO RADICADO LO GENERA EL BACKEND AL CREAR LA SOLICITUD (SolicitudInfraestructuraServiceImpl: "SOL-INF-..."), POR ESO VA
+      //DESHABILITADO Y SIN Validators.required; getRawValue() LO CONSERVA AL MODIFICAR:
+      codigoRadicadoSolicitudInfraestructura: [{ value: solicitudInfraestructura?.codigoRadicadoSolicitudInfraestructura ?? '', disabled: true }],
       unidadMilitarSeleccionada: [solicitudInfraestructura?.unidadMilitarDTO?.idUnidadMilitar ?? '', Validators.required],
       tipoSolicitudInfraestructuraSeleccionada: [solicitudInfraestructura?.tipoSolicitudInfraestructuraDTO?.idTipoSolicitudInfraestructura ?? this.idTipoSolicitudInfraestructuraPorDefecto ?? '', Validators.required],
       infraestructuraSeleccionada: [solicitudInfraestructura?.infraestructuraDTO?.idInfraestructura ?? '', Validators.required],

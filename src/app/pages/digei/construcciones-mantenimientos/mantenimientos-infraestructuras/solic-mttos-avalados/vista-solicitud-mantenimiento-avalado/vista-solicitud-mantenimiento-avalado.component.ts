@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { VistaAnexosSolicitudComponent } from '../../../../../../shared/components/vista-anexos-solicitud/vista-anexos-solicitud.component';
 
 import { SolicitudesInfraestructurasI } from '../../../../../../interfaces/digei/mantenimientos-infraestructuras/solicitudes-infraestructuras/solicitudes-infraestructuras.interface';
 
@@ -7,7 +8,7 @@ import { SolicitudesInfraestructurasI } from '../../../../../../interfaces/digei
 @Component({
   selector: 'app-vista-solicitud-mantenimiento-avalado',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, VistaAnexosSolicitudComponent],
   templateUrl: './vista-solicitud-mantenimiento-avalado.component.html',
   styleUrl: './vista-solicitud-mantenimiento-avalado.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush
