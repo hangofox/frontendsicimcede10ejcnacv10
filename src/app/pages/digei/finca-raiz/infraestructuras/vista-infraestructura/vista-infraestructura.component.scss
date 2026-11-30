@@ -95,3 +95,6 @@
     &:hover { border-color: var(--sicim-focus); }
   }
 }
+
+//DATO SIN REGISTRAR (EJ. "SIN RESPONSABLE PREDETERMINADO"), IGUAL QUE EN EL LISTADO:
+.sin-dato { color: var(--sicim-gray); font-style: italic; }

@@ -10,6 +10,7 @@
         <div class="dato-grupo"><span class="dato-label">Clasificación</span><span>{{ x.equipoIngenieroDTO.clasificacionEquipoIngenieroDTO.nombreClasificacionEquipoIngeniero }}</span></div>
         <div class="dato-grupo"><span class="dato-label">Subclasificación</span><span>{{ x.equipoIngenieroDTO.subclasificacionEquipoIngenieroDTO.nombreSubclasificacionEquipoIngeniero }}</span></div>
         <div class="dato-grupo"><span class="dato-label">Elemento de la subclasificación</span><span>{{ x.equipoIngenieroDTO.elementoSubclasificacionEquipoIngenieroDTO.nombreElementoSubclasificacionEquipoIngeniero }}</span></div>
+        <div class="dato-grupo"><span class="dato-label">Línea</span><span>{{ x.equipoIngenieroDTO.elementoSubclasificacionEquipoIngenieroDTO.lineaEquipoIngenieroDTO.nombreLineaEquipoIngeniero || '-' }}</span></div>
         <div class="dato-grupo"><span class="dato-label">Nombre y número del rubro</span><span>{{ x.nombreYNumeroRubroProyeccionTecnicomecanicaEquipTransp }}</span></div>
         <div class="dato-grupo"><span class="dato-label">Valor solicitado</span><span>{{ formatearValor(x.valorSolicitadoProyeccionTecnicomecanicaEquipTransp) }}</span></div>
         <div class="dato-grupo"><span class="dato-label">Fecha de la proyección</span><span>{{ formatearFecha(x.fechaHMSProyeccionTecnicomecanicaEquipTransp) }}</span></div>

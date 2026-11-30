@@ -162,6 +162,14 @@
     </div>
   </div>
 
+  <div class="vista-seccion">
+    <div class="seccion-titulo">Historiales del equipo</div>
+    <div class="datos-grid">
+      <app-vista-asociados etiqueta="Diagnósticos iniciales de selección de mantenimientos" descripcion="diagnósticos iniciales de selección de mantenimientos" [cantidad]="cantidadDiagnosticos" [conChulo]="false" />
+      <app-vista-asociados etiqueta="Deméritos y desgastes" descripcion="deméritos y desgastes" [cantidad]="cantidadDemeritos" [conChulo]="false" />
+    </div>
+  </div>
+
   <div class="vista-acciones">
     <button type="button" class="btn-titulo-sistema btn-secundario" (click)="closeModal()">Cerrar</button>
   </div>

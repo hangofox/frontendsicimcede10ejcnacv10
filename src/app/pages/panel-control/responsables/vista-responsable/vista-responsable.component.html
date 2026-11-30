@@ -40,8 +40,16 @@
       <span class="dato-valor">{{ responsable.sexoResponsable }}</span>
     </div>
     <div class="dato-grupo">
+      <span class="dato-label">Fecha de nacimiento</span>
+      <span class="dato-valor">{{ responsable.fechaHMSNacimientoResponsable || 'No registrada' }}</span>
+    </div>
+    <div class="dato-grupo">
       <span class="dato-label">Dirección</span>
       <span class="dato-valor">{{ responsable.direccionResponsable }}</span>
+    </div>
+    <div class="dato-grupo">
+      <span class="dato-label">Teléfono</span>
+      <span class="dato-valor">{{ responsable.telefonoResponsable || 'No registrado' }}</span>
     </div>
     <div class="dato-grupo">
       <span class="dato-label">Celular</span>
@@ -60,16 +68,36 @@
       <span class="dato-valor">{{ responsable.ciudadOrigenResponsable }}</span>
     </div>
     <div class="dato-grupo">
+      <span class="dato-label">País de origen</span>
+      <span class="dato-valor">{{ responsable.paisOrigenResponsable || 'No registrado' }}</span>
+    </div>
+    <div class="dato-grupo">
+      <span class="dato-label">Departamento o estado de origen</span>
+      <span class="dato-valor">{{ responsable.departamentooEstadoOrigenResponsable || 'No registrado' }}</span>
+    </div>
+    <div class="dato-grupo">
       <span class="dato-label">Número de curso</span>
       <span class="dato-valor">{{ responsable.numeroCursoResponsable || 'No registrado' }}</span>
+    </div>
+    <div class="dato-grupo">
+      <span class="dato-label">Puesto en el curso</span>
+      <span class="dato-valor">{{ responsable.puestoCursoResponsable || 'No registrado' }}</span>
     </div>
     <div class="dato-grupo">
       <span class="dato-label">Escalafón de antigüedad</span>
       <span class="dato-valor">{{ responsable.escalafonAntiguedadResponsable || 'No registrado' }}</span>
     </div>
     <div class="dato-grupo">
+      <span class="dato-label">Fecha de incorporación a las FF. MM.</span>
+      <span class="dato-valor">{{ responsable.fechaHMSIncorporacionFFMMResponsable || 'No registrada' }}</span>
+    </div>
+    <div class="dato-grupo">
       <span class="dato-label">Fecha de ingreso</span>
       <span class="dato-valor">{{ responsable.fechaHMSIngresoResponsable || 'No registrada' }}</span>
+    </div>
+    <div class="dato-grupo">
+      <span class="dato-label">Fecha de modificación</span>
+      <span class="dato-valor">{{ responsable.fechaHMSModificacionResponsable || 'Sin modificaciones' }}</span>
     </div>
   </div>
 

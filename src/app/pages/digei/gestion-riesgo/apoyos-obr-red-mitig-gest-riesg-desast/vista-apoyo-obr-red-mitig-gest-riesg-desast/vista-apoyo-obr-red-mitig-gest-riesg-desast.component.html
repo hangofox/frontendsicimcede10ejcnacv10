@@ -94,6 +94,17 @@
     </div>
   </div>
 
+  @if (asociados.length) {
+    <div class="vista-seccion">
+      <div class="seccion-titulo">Registros asociados al apoyo</div>
+      <div class="datos-grid">
+        @for (asociado of asociados; track asociado.etiqueta) {
+          <app-vista-asociados [etiqueta]="asociado.etiqueta" [descripcion]="asociado.descripcion" [cantidad]="asociado.cantidad" />
+        }
+      </div>
+    </div>
+  }
+
   <div class="vista-acciones">
     <button type="button" class="btn-titulo-sistema btn-secundario" (click)="closeModal()">Cerrar</button>
   </div>

@@ -213,7 +213,15 @@
         </button>
       </div>
       <div class="modal-cuerpo">
-        <app-vista-apoyo-atenc-prev-emerg-desast [apoyoAtencPrevEmergDesastData]="apoyoAtencPrevEmergDesastSeleccionado" (cerrarModal)="cerrarModalVista()"></app-vista-apoyo-atenc-prev-emerg-desast>
+        <app-vista-apoyo-atenc-prev-emerg-desast [apoyoAtencPrevEmergDesastData]="apoyoAtencPrevEmergDesastSeleccionado"
+          [asociados]="apoyoAtencPrevEmergDesastSeleccionado ? [
+            { etiqueta: 'Tipos de personal de apoyo', cantidad: cantidadAsociada(cantidadTiposPersonalPorApoyo, apoyoAtencPrevEmergDesastSeleccionado), descripcion: 'tipo(s) de personal de apoyo' },
+            { etiqueta: 'Equipos de transportes', cantidad: cantidadAsociada(cantidadEquiposTransportesPorApoyo, apoyoAtencPrevEmergDesastSeleccionado), descripcion: 'equipo(s) de transporte' },
+            { etiqueta: 'Maquinarias pesadas', cantidad: cantidadAsociada(cantidadMaquinariasPesadasPorApoyo, apoyoAtencPrevEmergDesastSeleccionado), descripcion: 'maquinaria(s) pesada(s)' },
+            { etiqueta: 'Órdenes de movimientos de tropas', cantidad: cantidadAsociada(cantidadOrdenesMovimientosTropasPorApoyo, apoyoAtencPrevEmergDesastSeleccionado), descripcion: 'orden(es) de movimientos de tropas' },
+            { etiqueta: 'Fotografías anexas', cantidad: cantidadAsociada(cantidadFotografiasAnexasPorApoyo, apoyoAtencPrevEmergDesastSeleccionado), descripcion: 'fotografía(s) anexa(s)' },
+            { etiqueta: 'Integrantes de apoyos', cantidad: cantidadAsociada(cantidadIntegrantesPorApoyo, apoyoAtencPrevEmergDesastSeleccionado), descripcion: 'integrante(s) registrado(s)' }
+          ] : []" (cerrarModal)="cerrarModalVista()"></app-vista-apoyo-atenc-prev-emerg-desast>
       </div>
     </div>
   </div>

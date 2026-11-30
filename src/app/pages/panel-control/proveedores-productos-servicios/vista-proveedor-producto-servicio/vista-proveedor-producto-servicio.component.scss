@@ -1,1 +1,13 @@
-@use '../../responsables/vista-responsable/vista-responsable.component';
+//MISMOS ESTILOS DE LAS VISTAS DE PANEL DE CONTROL (CABECERA, SECCIONES Y DATOS) Y EL INDICADOR DE ESTADO DE LA VISTA DE RESPONSABLES:
+@use '../../historial-integrantes-documentos/vista-historial-integrante-documentos/vista-historial-integrante-documentos.component';
+
+.badge-estado {
+  display: inline-block;
+  width: fit-content;
+  padding: 2px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 800;
+}
+.badge-activo { background: rgba(22, 163, 74, .12); color: #15803d; }
+.badge-inactivo { background: rgba(220, 38, 38, .12); color: #b91c1c; }

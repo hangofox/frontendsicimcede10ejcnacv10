@@ -224,7 +224,9 @@
         </button>
       </div>
       <div class="modal-cuerpo">
-        <app-vista-equipo-ingeniero [equipoIngenieroData]="equipoIngenieroSeleccionado" (cerrarModal)="cerrarModalVista()"></app-vista-equipo-ingeniero>
+        <app-vista-equipo-ingeniero [equipoIngenieroData]="equipoIngenieroSeleccionado"
+          [cantidadDiagnosticos]="equipoIngenieroSeleccionado ? cantidadDiagnosticos(equipoIngenieroSeleccionado) : null"
+          [cantidadDemeritos]="equipoIngenieroSeleccionado ? cantidadDemeritos(equipoIngenieroSeleccionado) : null" (cerrarModal)="cerrarModalVista()"></app-vista-equipo-ingeniero>
       </div>
     </div>
   </div>

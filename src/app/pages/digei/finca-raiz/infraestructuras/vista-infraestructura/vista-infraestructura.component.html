@@ -33,6 +33,62 @@
         <span class="dato-label">Estado de uso</span>
         <span class="dato-valor">{{ infraestructura.estadoUsoInfraestructura }}</span>
       </div>
+      <div class="dato-grupo">
+        <span class="dato-label">Responsable predeterminado</span>
+        @if (responsablePredeterminado) {
+          <span class="dato-valor">{{ responsablePredeterminado }}</span>
+        } @else {
+          <span class="dato-valor sin-dato">Sin responsable predeterminado</span>
+        }
+      </div>
+      <div class="dato-grupo">
+        <span class="dato-label">Tipo de estructura</span>
+        <span class="dato-valor">{{ infraestructura.tipoEstructuraInfraestructuraDTO?.nombreTipoEstructuraInfraestructura || '-' }}</span>
+      </div>
+      <div class="dato-grupo">
+        <span class="dato-label">Funcionalidad</span>
+        <span class="dato-valor">{{ infraestructura.funcionalidadInfraestructuraDTO?.nombreFuncionalidadInfraestructura || '-' }}</span>
+      </div>
+      <div class="dato-grupo">
+        <span class="dato-label">Terreno</span>
+        <span class="dato-valor">{{ infraestructura.terrenoDTO?.denominacionTerreno || '-' }}</span>
+      </div>
+      <div class="dato-grupo">
+        <span class="dato-label">Sociedad de unidad centralizadora</span>
+        <span class="dato-valor">{{ infraestructura.sociedadUnidadCentralizadoraDTO?.codigoSociedadUnidadCentralizadora || '-' }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="vista-seccion">
+    <div class="seccion-titulo">Seguro</div>
+    <div class="datos-grid">
+      @if (infraestructura.seguroDTO; as seguro) {
+        <div class="dato-grupo">
+          <span class="dato-label">Aseguradora</span>
+          <span class="dato-valor">{{ seguro.aseguradoraDTO.nombreAseguradora || '-' }}</span>
+        </div>
+        <div class="dato-grupo">
+          <span class="dato-label">Tipo de seguro</span>
+          <span class="dato-valor">{{ seguro.tipoSeguroDTO.nombreTipoSeguro || '-' }}</span>
+        </div>
+        <div class="dato-grupo">
+          <span class="dato-label">Inicio</span>
+          <span class="dato-valor">{{ seguro.fechaHMSInicioSeguro || '-' }}</span>
+        </div>
+        <div class="dato-grupo">
+          <span class="dato-label">Expiración</span>
+          <span class="dato-valor">{{ seguro.fechaHMSExpiracionSeguro || '-' }}</span>
+        </div>
+        <div class="dato-grupo">
+          <span class="dato-label">Estado del seguro</span>
+          <span class="dato-valor">{{ seguro.estadoSeguro || '-' }}</span>
+        </div>
+      } @else {
+        <div class="dato-grupo dato-grupo-ancho">
+          <span class="dato-valor sin-dato">Sin seguro registrado</span>
+        </div>
+      }
     </div>
   </div>
 

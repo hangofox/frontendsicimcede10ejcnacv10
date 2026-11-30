@@ -1,0 +1,33 @@
+<div class="dato-grupo dato-grupo-ancho">
+  <span class="dato-label">{{ etiqueta }}</span>
+  @if (lineaMando) {
+    <div class="linea-mando-contenedor">
+      <div class="linea-mando" [attr.aria-label]="etiqueta">
+        <div class="tramo-linea-mando">
+          @for (paso of lineaMando.tramoComun; track $index; let ultimo = $last) {
+            <span class="paso-linea-mando" [class.paso-aprobado]="paso.aprobado" [title]="paso.aprobado ? paso.siglaoAcronimo + ': con integrante registrado en el historial' : paso.siglaoAcronimo + ': pendiente'">{{ paso.siglaoAcronimo }}</span>
+            @if (!ultimo || lineaMando.finalesAlternativos.length) {
+              <span class="flecha-linea-mando" aria-hidden="true">→</span>
+            }
+          }
+        </div>
+        @if (lineaMando.finalesAlternativos.length) {
+          <div class="finales-linea-mando" [attr.aria-label]="lineaMando.finalesAlternativos.length + ' caminos alternativos'">
+            @for (final of lineaMando.finalesAlternativos; track $index; let numeroCamino = $index) {
+              <div class="final-linea-mando" [class.final-en-curso]="final.enCurso" [title]="'Camino ' + (numeroCamino + 1) + (final.enCurso ? ': en curso' : '')">
+                @for (paso of final.pasos; track $index; let ultimo = $last) {
+                  <span class="paso-linea-mando" [class.paso-aprobado]="paso.aprobado" [title]="paso.aprobado ? paso.siglaoAcronimo + ': con integrante registrado en el historial' : paso.siglaoAcronimo + ': pendiente'">{{ paso.siglaoAcronimo }}</span>
+                  @if (!ultimo) {
+                    <span class="flecha-linea-mando" aria-hidden="true">→</span>
+                  }
+                }
+              </div>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  } @else {
+    <span class="sin-linea-mando">Sin línea de mando registrada</span>
+  }
+</div>

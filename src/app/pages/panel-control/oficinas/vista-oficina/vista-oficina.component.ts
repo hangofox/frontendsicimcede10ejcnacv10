@@ -15,6 +15,8 @@ export class VistaOficinaComponent {
 
   @Input() oficinaData: OficinasI | null = null;
   @Output() cerrarModal = new EventEmitter<void>();
+  //CANTIDAD DE CENTROS DE COSTOS QUE MUESTRA LA COLUMNA DEL LISTADO (LA CUENTA EL LISTADO):
+  @Input() cantidadCentrosCostos: number | null = null;
 
   closeModal(): void {
     this.cerrarModal.emit();

@@ -19,6 +19,8 @@ export class VistaUnidadMilitarComponent implements OnChanges, OnDestroy {
 
   @Input() unidadMilitarData: UnidadesMilitaresI | null = null;
   @Output() cerrarModal = new EventEmitter<void>();
+  //CANTIDAD DE CENTROS DE COSTOS QUE MUESTRA LA COLUMNA DEL LISTADO (LA CUENTA EL LISTADO):
+  @Input() cantidadCentrosCostos: number | null = null;
   previewUrlFotoUnidadMilitar: string | null = null;
   private readonly subscriptions = new Subscription();
 

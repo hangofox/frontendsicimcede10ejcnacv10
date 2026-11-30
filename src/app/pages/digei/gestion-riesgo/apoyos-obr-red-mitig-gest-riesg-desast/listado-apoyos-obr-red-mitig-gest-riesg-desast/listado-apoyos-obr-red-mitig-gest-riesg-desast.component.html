@@ -203,7 +203,15 @@
         </button>
       </div>
       <div class="modal-cuerpo">
-        <app-vista-apoyo-obr-red-mitig-gest-riesg-desast [apoyoObrRedMitigGestRiesgDesastData]="apoyoObrRedMitigGestRiesgDesastSeleccionado" (cerrarModal)="cerrarModalVista()"></app-vista-apoyo-obr-red-mitig-gest-riesg-desast>
+        <app-vista-apoyo-obr-red-mitig-gest-riesg-desast [apoyoObrRedMitigGestRiesgDesastData]="apoyoObrRedMitigGestRiesgDesastSeleccionado"
+          [asociados]="apoyoObrRedMitigGestRiesgDesastSeleccionado ? [
+            { etiqueta: 'Tipos de personal de apoyo', cantidad: cantidadAsociada(cantidadTiposPersonalPorApoyo, apoyoObrRedMitigGestRiesgDesastSeleccionado), descripcion: 'tipo(s) de personal de apoyo' },
+            { etiqueta: 'Equipos de transportes', cantidad: cantidadAsociada(cantidadEquiposTransportesPorApoyo, apoyoObrRedMitigGestRiesgDesastSeleccionado), descripcion: 'equipo(s) de transporte' },
+            { etiqueta: 'Maquinarias pesadas', cantidad: cantidadAsociada(cantidadMaquinariasPesadasPorApoyo, apoyoObrRedMitigGestRiesgDesastSeleccionado), descripcion: 'maquinaria(s) pesada(s)' },
+            { etiqueta: 'Controles de avances de la obra', cantidad: cantidadAsociada(cantidadControlesAvancesPorApoyo, apoyoObrRedMitigGestRiesgDesastSeleccionado), descripcion: 'control(es) de avance de la obra' },
+            { etiqueta: 'Fotografías anexas', cantidad: cantidadAsociada(cantidadFotografiasAnexasPorApoyo, apoyoObrRedMitigGestRiesgDesastSeleccionado), descripcion: 'fotografía(s) anexa(s)' },
+            { etiqueta: 'Integrantes de apoyos', cantidad: cantidadAsociada(cantidadIntegrantesPorApoyo, apoyoObrRedMitigGestRiesgDesastSeleccionado), descripcion: 'integrante(s) registrado(s)' }
+          ] : []" (cerrarModal)="cerrarModalVista()"></app-vista-apoyo-obr-red-mitig-gest-riesg-desast>
       </div>
     </div>
   </div>

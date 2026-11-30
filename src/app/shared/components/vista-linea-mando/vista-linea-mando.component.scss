@@ -1,0 +1,79 @@
+//MISMO ASPECTO DEL DATO DE LAS VISTAS Y DE LA COLUMNA "LÍNEA DE MANDO" DE LOS LISTADOS DE SOLICITUDES:
+:host { display: contents; }
+
+.dato-grupo { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.dato-grupo-ancho { grid-column: 1 / -1; }
+
+.dato-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .3px;
+  color: var(--sicim-gray);
+}
+
+//SI LA LÍNEA DE MANDO ES MÁS ANCHA QUE EL MODAL, SE DESPLAZA DE LADO SIN ROMPER LA VISTA:
+.linea-mando-contenedor { max-width: 100%; overflow-x: auto; padding: 2px 0 4px; }
+
+.linea-mando {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 4px;
+}
+
+.tramo-linea-mando,
+.final-linea-mando {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.finales-linea-mando {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 2px 0 2px 2px;
+  border-left: 2px solid var(--sicim-soft);
+  border-radius: 6px 0 0 6px;
+}
+
+.final-linea-mando {
+  position: relative;
+  padding-left: 12px;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 9px;
+    border-top: 2px solid var(--sicim-soft);
+  }
+
+  &.final-en-curso::before { border-top-color: #16a34a; }
+}
+
+.paso-linea-mando {
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--sicim-soft);
+  background: #f3f4f6;
+  color: var(--sicim-gray);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+
+  &.paso-aprobado {
+    border-color: #16a34a;
+    background: #16a34a;
+    color: #fff;
+    box-shadow: 0 0 6px rgba(22, 163, 74, .45);
+  }
+}
+
+.flecha-linea-mando { color: var(--sicim-gray); font-size: 12px; }
+
+.sin-linea-mando { color: var(--sicim-gray); font-size: 12px; font-style: italic; }

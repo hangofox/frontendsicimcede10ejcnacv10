@@ -165,7 +165,7 @@
         </button>
       </div>
       <div class="modal-cuerpo">
-        <app-vista-oficina [oficinaData]="oficinaSeleccionada" (cerrarModal)="cerrarModalVista()"></app-vista-oficina>
+        <app-vista-oficina [oficinaData]="oficinaSeleccionada" [cantidadCentrosCostos]="oficinaSeleccionada ? cantidadCentrosCostos(oficinaSeleccionada) : null" (cerrarModal)="cerrarModalVista()"></app-vista-oficina>
       </div>
     </div>
   </div>

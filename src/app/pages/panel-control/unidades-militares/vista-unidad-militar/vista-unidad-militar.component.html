@@ -28,6 +28,12 @@
       <span class="dato-label">Carpeta de almacenamiento</span>
       <span class="dato-valor">{{ unidadMilitar.nombreCarpetaAlmacenamientoUnidadMilitar || 'No registrada' }}</span>
     </div>
+    <div class="dato-grupo">
+      <span class="dato-label">Centros de costos</span>
+      <span class="dato-valor">
+        <span class="contador-centros-costos" [class.contador-vacio]="!cantidadCentrosCostos" [title]="(cantidadCentrosCostos ?? 0) + ' centros de costos registrados'">{{ cantidadCentrosCostos ?? 0 }}</span>
+      </span>
+    </div>
   </div>
 
   <div class="vista-acciones">

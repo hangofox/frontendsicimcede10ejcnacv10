@@ -23,6 +23,12 @@
       <span class="dato-label">Nivel de la unidad militar</span>
       <span class="dato-valor">{{ oficina.unidadMilitarDTO.nivelUnidadMilitar }}</span>
     </div>
+    <div class="dato-grupo">
+      <span class="dato-label">Centros de costos</span>
+      <span class="dato-valor">
+        <span class="contador-centros-costos" [class.contador-vacio]="!cantidadCentrosCostos" [title]="(cantidadCentrosCostos ?? 0) + ' centros de costos registrados'">{{ cantidadCentrosCostos ?? 0 }}</span>
+      </span>
+    </div>
   </div>
 
   <div class="vista-acciones">

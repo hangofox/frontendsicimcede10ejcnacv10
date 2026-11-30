@@ -255,7 +255,12 @@
         </button>
       </div>
       <div class="modal-cuerpo">
-        <app-vista-solicitud-obra-nueva-san-bas [solicitudInfraestructuraData]="solicitudInfraestructuraSeleccionada" (cerrarModal)="cerrarModalVista()"></app-vista-solicitud-obra-nueva-san-bas>
+        <app-vista-solicitud-obra-nueva-san-bas [solicitudInfraestructuraData]="solicitudInfraestructuraSeleccionada"
+          [lineaMando]="solicitudInfraestructuraSeleccionada ? obtenerLineaMandoSolicitud(solicitudInfraestructuraSeleccionada) : null"
+          [cantidadGerentesProyectos]="cantidadGerentesProyectosPorSolicitud.get(solicitudInfraestructuraSeleccionada?.idSolicitudInfraestructura!)"
+          [cantidadInformacionFinanciera]="cantidadInformacionFinancieraPorSolicitud.get(solicitudInfraestructuraSeleccionada?.idSolicitudInfraestructura!)"
+          [cantidadDocumentacionAnexa]="cantidadDocumentacionAnexaPorSolicitud.get(solicitudInfraestructuraSeleccionada?.idSolicitudInfraestructura!)"
+          [cantidadFotografiasAnexas]="cantidadFotografiasAnexasPorSolicitud.get(solicitudInfraestructuraSeleccionada?.idSolicitudInfraestructura!)" (cerrarModal)="cerrarModalVista()"></app-vista-solicitud-obra-nueva-san-bas>
       </div>
     </div>
   </div>

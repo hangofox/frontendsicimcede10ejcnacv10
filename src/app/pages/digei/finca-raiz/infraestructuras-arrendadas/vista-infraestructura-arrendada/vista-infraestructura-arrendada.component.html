@@ -1,1 +1,71 @@
-@if(data;as x){<div class="vista-terreno"><div class="perfil-cabecera"><div><h3 class="perfil-nombre">{{x.denominacionInfraestructuraArrendada}}</h3><p class="perfil-tipo">{{x.unidadMilitarDTO.nombreUnidadMilitar}}</p></div></div><div class="vista-seccion"><div class="seccion-titulo">Información general</div><div class="datos-grid"><div class="dato-grupo"><span class="dato-label">Tipo</span><span class="dato-valor">{{x.tipoEstructuraInfraestructuraArrendadaDTO.nombreTipoEstructuraInfraestructuraArrendada}}</span></div><div class="dato-grupo"><span class="dato-label">Estado</span><span class="dato-valor">{{x.estadoUsoInfraestructuraArrendada}}</span></div><div class="dato-grupo"><span class="dato-label">Ubicación</span><span class="dato-valor">{{x.direccionInfraestructuraArrendada}}, {{x.ciudadOrigenInfraestructuraArrendada}}</span></div><div class="dato-grupo"><span class="dato-label">Dimensiones</span><span class="dato-valor">{{x.numeroLargoInfraestructuraArrendada}} × {{x.numeroAnchuraInfraestructuraArrendada}} {{x.nombreUnidadMedidaLargoInfraestructuraArrendada}}</span></div><div class="dato-grupo"><span class="dato-label">Pisos</span><span class="dato-valor">{{x.numeroPisosInfraestructuraArrendada}}</span></div></div></div><div class="vista-acciones"><button class="btn-titulo-sistema btn-secundario" (click)="cerrarModal.emit()">Cerrar</button></div></div>}
+@if (data; as x) {
+  <div class="vista-terreno">
+
+    <div class="perfil-cabecera">
+      <div>
+        <h3 class="perfil-nombre">{{ x.denominacionInfraestructuraArrendada }}</h3>
+        <p class="perfil-tipo">{{ x.unidadMilitarDTO.nombreUnidadMilitar }} ({{ x.unidadMilitarDTO.siglaoAcronimoUnidadMilitar }})</p>
+      </div>
+    </div>
+
+    <div class="vista-seccion">
+      <div class="seccion-titulo">Identificación</div>
+      <div class="datos-grid">
+        <div class="dato-grupo"><span class="dato-label">ID</span><span class="dato-valor">{{ x.idInfraestructuraArrendada }}</span></div>
+        <div class="dato-grupo"><span class="dato-label">Denominación</span><span class="dato-valor">{{ x.denominacionInfraestructuraArrendada }}</span></div>
+        <div class="dato-grupo"><span class="dato-label">Unidad militar</span><span class="dato-valor">{{ x.unidadMilitarDTO.siglaoAcronimoUnidadMilitar }}</span></div>
+        <div class="dato-grupo"><span class="dato-label">Tipo de estructura</span><span class="dato-valor">{{ x.tipoEstructuraInfraestructuraArrendadaDTO.nombreTipoEstructuraInfraestructuraArrendada || '-' }}</span></div>
+        <div class="dato-grupo"><span class="dato-label">Estado de uso</span><span class="dato-valor">{{ x.estadoUsoInfraestructuraArrendada || '-' }}</span></div>
+        <div class="dato-grupo"><span class="dato-label">Estrato</span><span class="dato-valor">{{ x.estratoInfraestructuraArrendada || '-' }}</span></div>
+      </div>
+    </div>
+
+    <div class="vista-seccion">
+      <div class="seccion-titulo">Arrendador</div>
+      <div class="datos-grid">
+        @if (x.historialProveedorProductoOServicioDTO; as arrendador) {
+          <div class="dato-grupo"><span class="dato-label">Nombres y apellidos</span><span class="dato-valor">{{ arrendador.nombresProvProdOServ }} {{ arrendador.primerApellidoProvProdOServ }} {{ arrendador.segundoApellidoProvProdOServ }}</span></div>
+          <div class="dato-grupo"><span class="dato-label">Documento</span><span class="dato-valor">{{ arrendador.nombreTipoDocumentoIdentificacion }} {{ arrendador.numeroDocumentoIdentificacionProvProdOServ }}</span></div>
+          <div class="dato-grupo"><span class="dato-label">Móvil</span><span class="dato-valor">{{ arrendador.movilProvProdOServ || '-' }}</span></div>
+          <div class="dato-grupo"><span class="dato-label">Correo electrónico institucional</span><span class="dato-valor">{{ arrendador.correoElectronicoInstitucionalProvProdOServ || '-' }}</span></div>
+        } @else {
+          <div class="dato-grupo dato-grupo-ancho"><span class="dato-valor sin-dato">Sin arrendador registrado</span></div>
+        }
+      </div>
+    </div>
+
+    <div class="vista-seccion">
+      <div class="seccion-titulo">Ubicación</div>
+      <div class="datos-grid">
+        <div class="dato-grupo"><span class="dato-label">País</span><span class="dato-valor">{{ x.paisOrigenInfraestructuraArrendada || '-' }}</span></div>
+        <div class="dato-grupo"><span class="dato-label">Departamento o estado</span><span class="dato-valor">{{ x.departamentoOEstadoOrigenInfraestructuraArrendada || '-' }}</span></div>
+        <div class="dato-grupo"><span class="dato-label">Ciudad</span><span class="dato-valor">{{ x.ciudadOrigenInfraestructuraArrendada || '-' }}</span></div>
+        <div class="dato-grupo"><span class="dato-label">Dirección</span><span class="dato-valor">{{ x.direccionInfraestructuraArrendada || '-' }}</span></div>
+        <div class="dato-grupo"><span class="dato-label">Latitud</span><span class="dato-valor">{{ x.latitudInfraestructuraArrendada || '-' }}</span></div>
+        <div class="dato-grupo"><span class="dato-label">Longitud</span><span class="dato-valor">{{ x.longitudInfraestructuraArrendada || '-' }}</span></div>
+      </div>
+    </div>
+
+    <div class="vista-seccion">
+      <div class="seccion-titulo">Dimensiones</div>
+      <div class="datos-grid">
+        <div class="dato-grupo"><span class="dato-label">Largo</span><span class="dato-valor">{{ x.numeroLargoInfraestructuraArrendada || '-' }} {{ x.nombreUnidadMedidaLargoInfraestructuraArrendada }}</span></div>
+        <div class="dato-grupo"><span class="dato-label">Anchura</span><span class="dato-valor">{{ x.numeroAnchuraInfraestructuraArrendada || '-' }} {{ x.nombreUnidadMedidaAnchuraInfraestructuraArrendada }}</span></div>
+        <div class="dato-grupo"><span class="dato-label">Profundidad</span><span class="dato-valor">{{ x.numeroProfundidadInfraestructuraArrendada || '-' }} {{ x.nombreUnidadMedidaProfundidadInfraestructuraArrendada }}</span></div>
+        <div class="dato-grupo"><span class="dato-label">N.° de pisos</span><span class="dato-valor">{{ x.numeroPisosInfraestructuraArrendada }}</span></div>
+      </div>
+    </div>
+
+    <div class="vista-seccion">
+      <div class="seccion-titulo">Datos de registro</div>
+      <div class="datos-grid">
+        <div class="dato-grupo"><span class="dato-label">Fecha de ingreso</span><span class="dato-valor">{{ x.fechaHMSIngresoInfraestructuraArrendada || 'No registrada' }}</span></div>
+        <div class="dato-grupo"><span class="dato-label">Fecha de modificación</span><span class="dato-valor">{{ x.fechaHMSModificacionInfraestructuraArrendada || 'Sin modificaciones' }}</span></div>
+      </div>
+    </div>
+
+    <div class="vista-acciones">
+      <button type="button" class="btn-titulo-sistema btn-secundario" (click)="cerrarModal.emit()">Cerrar</button>
+    </div>
+  </div>
+}

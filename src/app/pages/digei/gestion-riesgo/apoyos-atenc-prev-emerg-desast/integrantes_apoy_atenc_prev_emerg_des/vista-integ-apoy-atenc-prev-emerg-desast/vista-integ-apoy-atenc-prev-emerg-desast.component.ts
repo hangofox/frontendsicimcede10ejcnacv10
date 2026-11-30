@@ -2,7 +2,7 @@ import { CommonModule } from '@angular/common';
 import { ChangeDetectorRef, Component, EventEmitter, Input, OnChanges, OnDestroy, Output, SimpleChanges } from '@angular/core';
 import { IntegrantesApoyosAtencPrevEmergDesastI } from '../../../../../../interfaces/digei/gestion-riesgo/apoyos-atenc-prev-emerg-desast/integrantes-apoy-atenc-prev-emerg-des/integrantes-apoy-atenc-prev-emerg-des.interface';
 import { GestionArchivosService } from '../../../../../../services/gestion-archivos/gestion-archivos.service';
-import { ConfiguracionIntegranteApoyo, INTEGRANTES_APOYO, nombreArchivoFirmaIntegrante, TipoIntegranteApoyo } from '../add-upd-del-integ-apoy-at-prev-em-des/add-upd-del-integ-apoy-at-prev-em-des.component';
+import { cantidadIntegrantesRegistrados, ConfiguracionIntegranteApoyo, INTEGRANTES_APOYO, nombreArchivoFirmaIntegrante, TipoIntegranteApoyo } from '../add-upd-del-integ-apoy-at-prev-em-des/add-upd-del-integ-apoy-at-prev-em-des.component';
 
 @Component({
   selector: 'app-vista-integ-apoy-atenc-prev-emerg-desast',
@@ -18,6 +18,9 @@ export class VistaIntegApoyAtencPrevEmergDesastComponent implements OnChanges, O
   @Output() cerrarModal = new EventEmitter<void>();
 
   readonly integrantes = INTEGRANTES_APOYO;
+
+  //MISMA COLUMNA "INTEGRANTES" DEL LISTADO (EJ. "2 de 3"):
+  get cantidadIntegrantes(): number { return cantidadIntegrantesRegistrados(this.data); }
   //VISTA PREVIA DE LA FIRMA DE CADA INTEGRANTE (null SI NO TIENE O NO SE ENCONTRÓ EL ARCHIVO EN EL SERVIDOR):
   previews: Record<TipoIntegranteApoyo, string | null> = { JGR: null, JOP: null, CTE: null };
   noEncontradas: Record<TipoIntegranteApoyo, boolean> = { JGR: false, JOP: false, CTE: false };

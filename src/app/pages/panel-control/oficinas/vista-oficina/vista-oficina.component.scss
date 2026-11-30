@@ -78,3 +78,20 @@
     &:hover { border-color: var(--sicim-focus); }
   }
 }
+
+//CONTADOR DE CENTROS DE COSTOS, IGUAL AL DE LA COLUMNA DEL LISTADO (VERDE SI TIENE, GRIS SI NO TIENE):
+.contador-centros-costos {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 25px;
+  padding: 0 10px;
+  border-radius: 20px;
+  background: rgba(22, 131, 58, .14);
+  color: #15803d;
+  font-weight: 800;
+  line-height: 1;
+
+  &.contador-vacio { background: rgba(107, 114, 128, .14); color: #5b6472; }
+}

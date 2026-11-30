@@ -1,0 +1,15 @@
+<div class="dato-grupo">
+  <span class="dato-label">{{ etiqueta }}</span>
+  <span class="dato-valor">
+    @if (cantidad) {
+      <span class="asociados-si" [title]="cantidad + ' ' + descripcion">
+        @if (conChulo) { <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> }
+        <span class="asociados-cantidad">{{ cantidad }}</span>
+      </span>
+    } @else if (cantidad === 0) {
+      <span class="asociados-no">NO</span>
+    } @else {
+      <span class="asociados-cargando">…</span>
+    }
+  </span>
+</div>

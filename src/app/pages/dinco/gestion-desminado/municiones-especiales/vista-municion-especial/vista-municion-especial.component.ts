@@ -1,12 +1,14 @@
 import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
+import { VistaAsociadosComponent } from '../../../../../shared/components/vista-asociados/vista-asociados.component';
+
 import { MunicionesEspecialesI } from '../../../../../interfaces/dinco/gestion-desminado/municiones-especiales/municiones-especiales.interface';
 
 @Component({
   selector: 'app-vista-municion-especial',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, VistaAsociadosComponent],
   templateUrl: './vista-municion-especial.component.html',
   styleUrl: './vista-municion-especial.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush
@@ -15,6 +17,9 @@ export class VistaMunicionEspecialComponent {
 
   @Input() municionEspecialData: MunicionesEspecialesI | null = null;
   @Output() cerrarModal = new EventEmitter<void>();
+
+  //CANTIDADES QUE EL LISTADO MUESTRA EN SUS COLUMNAS DE HISTORIALES; LAS CUENTA EL LISTADO Y SE LAS PASA A LA VISTA (null = AÚN SE ESTÁN CONTANDO):
+  @Input() cantidadProyecciones: number | null = null;
 
   //MUESTRA LA FECHA DEL BACKEND (EJ. "2026-05-12T14:30:00" O "2026-05-12 14:30:00.0") COMO DD/MM/AAAA HH:MM:
   formatearFecha(fecha: unknown): string {

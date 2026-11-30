@@ -1,15 +1,55 @@
 @if (data; as x) {
   <div class="vista-historial">
-    <h3>{{ x.nombresProvProdOServ }} {{ x.primerApellidoProvProdOServ }}</h3>
-    <div class="vista-seccion">
-      <div class="datos-grid">
-        <div class="dato-grupo"><span class="dato-label">Número de registro</span><span>{{ x.numRegHistorialProveedorProductoOServicio }}</span></div>
-        <div class="dato-grupo"><span class="dato-label">Unidad</span><span>{{ x.siglaOAcronimoUnidadMilitar }}</span></div>
-        <div class="dato-grupo"><span class="dato-label">Documento</span><span>{{ x.nombreTipoDocumentoIdentificacion }} {{ x.numeroDocumentoIdentificacionProvProdOServ }}</span></div>
-        <div class="dato-grupo"><span class="dato-label">Ubicación</span><span>{{ x.ciudadOrigenProvProdOServ }}, {{ x.paisOrigenProvProdOServ }}</span></div>
-        <div class="dato-grupo"><span class="dato-label">Correo</span><span>{{ x.correoElectronicoPersonalProvProdOServ }}</span></div>
+
+    <div class="perfil-cabecera">
+      <div>
+        <h3 class="perfil-nombre">{{ x.nombresProvProdOServ }} {{ x.primerApellidoProvProdOServ }} {{ x.segundoApellidoProvProdOServ }}</h3>
+        <p class="perfil-tipo">{{ x.nombreTipoDocumentoIdentificacion }} {{ x.numeroDocumentoIdentificacionProvProdOServ }} — {{ x.siglaOAcronimoUnidadMilitar }}</p>
       </div>
     </div>
+
+    <div class="vista-seccion">
+      <div class="seccion-titulo">Identificación</div>
+      <div class="datos-grid">
+        <div class="dato-grupo"><span class="dato-label">N.° de registro</span><span class="dato-valor">{{ x.numRegHistorialProveedorProductoOServicio }}</span></div>
+        <div class="dato-grupo"><span class="dato-label">Unidad militar</span><span class="dato-valor">{{ x.siglaOAcronimoUnidadMilitar || '-' }}</span></div>
+        <div class="dato-grupo"><span class="dato-label">Tipo de documento</span><span class="dato-valor">{{ x.nombreTipoDocumentoIdentificacion || '-' }}</span></div>
+        <div class="dato-grupo"><span class="dato-label">Número de documento de identificación - NIC</span><span class="dato-valor">{{ x.numeroDocumentoIdentificacionProvProdOServ }}</span></div>
+        <div class="dato-grupo"><span class="dato-label">Lugar de expedición</span><span class="dato-valor">{{ x.lugarExpedicionDocumentoIdentificacionProvProdOServ || '-' }}</span></div>
+        <div class="dato-grupo"><span class="dato-label">Nombres</span><span class="dato-valor">{{ x.nombresProvProdOServ }}</span></div>
+        <div class="dato-grupo"><span class="dato-label">Primer apellido</span><span class="dato-valor">{{ x.primerApellidoProvProdOServ || '-' }}</span></div>
+        <div class="dato-grupo"><span class="dato-label">Segundo apellido</span><span class="dato-valor">{{ x.segundoApellidoProvProdOServ || '-' }}</span></div>
+      </div>
+    </div>
+
+    <div class="vista-seccion">
+      <div class="seccion-titulo">Contacto</div>
+      <div class="datos-grid">
+        <div class="dato-grupo"><span class="dato-label">Teléfono</span><span class="dato-valor">{{ x.telefonoProvProdOServ || '-' }}</span></div>
+        <div class="dato-grupo"><span class="dato-label">Móvil</span><span class="dato-valor">{{ x.movilProvProdOServ || '-' }}</span></div>
+        <div class="dato-grupo"><span class="dato-label">Correo electrónico personal</span><span class="dato-valor">{{ x.correoElectronicoPersonalProvProdOServ || '-' }}</span></div>
+        <div class="dato-grupo"><span class="dato-label">Correo electrónico institucional</span><span class="dato-valor">{{ x.correoElectronicoInstitucionalProvProdOServ || '-' }}</span></div>
+      </div>
+    </div>
+
+    <div class="vista-seccion">
+      <div class="seccion-titulo">Ubicación</div>
+      <div class="datos-grid">
+        <div class="dato-grupo"><span class="dato-label">País de origen</span><span class="dato-valor">{{ x.paisOrigenProvProdOServ || '-' }}</span></div>
+        <div class="dato-grupo"><span class="dato-label">Departamento o estado de origen</span><span class="dato-valor">{{ x.departamentoOEstadoOrigenProvProdOServ || '-' }}</span></div>
+        <div class="dato-grupo"><span class="dato-label">Ciudad de origen</span><span class="dato-valor">{{ x.ciudadOrigenProvProdOServ || '-' }}</span></div>
+        <div class="dato-grupo"><span class="dato-label">Dirección</span><span class="dato-valor">{{ x.direccionProvProdOServ || '-' }}</span></div>
+      </div>
+    </div>
+
+    <div class="vista-seccion">
+      <div class="seccion-titulo">Datos de registro</div>
+      <div class="datos-grid">
+        <div class="dato-grupo"><span class="dato-label">Fecha de ingreso</span><span class="dato-valor">{{ x.fechaHMSIngresoProvProdOServ || 'No registrada' }}</span></div>
+        <div class="dato-grupo"><span class="dato-label">Fecha de modificación</span><span class="dato-valor">{{ x.fechaHMSModificacionProvProdOServ || 'Sin modificaciones' }}</span></div>
+      </div>
+    </div>
+
     <div class="vista-acciones">
       <button type="button" class="btn-titulo-sistema btn-secundario" (click)="cerrarModal.emit()">Cerrar</button>
     </div>

@@ -1,12 +1,14 @@
 import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
+import { VistaAsociadosComponent } from '../../../../../shared/components/vista-asociados/vista-asociados.component';
+
 import { EquiposIngenierosI } from '../../../../../interfaces/dinco/equipos-ingenieros/equipos-ingenieros.interface';
 
 @Component({
   selector: 'app-vista-equipo-ingeniero',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, VistaAsociadosComponent],
   templateUrl: './vista-equipo-ingeniero.component.html',
   styleUrl: './vista-equipo-ingeniero.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush
@@ -15,6 +17,10 @@ export class VistaEquipoIngenieroComponent {
 
   @Input() equipoIngenieroData: EquiposIngenierosI | null = null;
   @Output() cerrarModal = new EventEmitter<void>();
+
+  //CANTIDADES QUE EL LISTADO MUESTRA EN SUS COLUMNAS DE HISTORIALES; LAS CUENTA EL LISTADO Y SE LAS PASA A LA VISTA (null = AÚN SE ESTÁN CONTANDO):
+  @Input() cantidadDiagnosticos: number | null = null;
+  @Input() cantidadDemeritos: number | null = null;
 
   //MUESTRA LA FECHA DEL BACKEND (EJ. "2026-05-12T14:30:00" O "2026-05-12 14:30:00.0") COMO DD/MM/AAAA HH:MM:
   formatearFecha(fecha: unknown): string {

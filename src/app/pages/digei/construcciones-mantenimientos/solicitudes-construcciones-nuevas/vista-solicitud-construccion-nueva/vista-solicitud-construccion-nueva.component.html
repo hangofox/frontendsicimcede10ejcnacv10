@@ -81,6 +81,17 @@
   </div>
 
   <div class="vista-seccion">
+    <div class="seccion-titulo">Seguimiento de la solicitud</div>
+    <div class="datos-grid">
+      <app-vista-linea-mando etiqueta="Línea de mando de la solicitud" [lineaMando]="lineaMando" />
+      <app-vista-asociados etiqueta="Gerentes del proyecto de la solicitud" descripcion="gerente(s) del proyecto de la solicitud" [cantidad]="cantidadGerentesProyectos" />
+      <app-vista-asociados etiqueta="Información financiera de la solicitud" descripcion="registro(s) de información financiera de la solicitud" [cantidad]="cantidadInformacionFinanciera" />
+      <app-vista-asociados etiqueta="Documentación anexa de la solicitud" descripcion="documento(s) anexo(s) de la solicitud" [cantidad]="cantidadDocumentacionAnexa" />
+      <app-vista-asociados etiqueta="Fotografías anexas de la solicitud" descripcion="fotografía(s) anexa(s) de la solicitud" [cantidad]="cantidadFotografiasAnexas" />
+    </div>
+  </div>
+
+  <div class="vista-seccion">
     <div class="seccion-titulo">Datos de registro</div>
     <div class="datos-grid">
       <div class="dato-grupo">

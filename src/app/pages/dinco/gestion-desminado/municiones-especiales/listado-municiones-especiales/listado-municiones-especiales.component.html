@@ -174,7 +174,8 @@
         </button>
       </div>
       <div class="modal-cuerpo">
-        <app-vista-municion-especial [municionEspecialData]="municionEspecialSeleccionada" (cerrarModal)="cerrarModalVista()"></app-vista-municion-especial>
+        <app-vista-municion-especial [municionEspecialData]="municionEspecialSeleccionada"
+          [cantidadProyecciones]="municionEspecialSeleccionada ? cantidadProyecciones(municionEspecialSeleccionada) : null" (cerrarModal)="cerrarModalVista()"></app-vista-municion-especial>
       </div>
     </div>
   </div>

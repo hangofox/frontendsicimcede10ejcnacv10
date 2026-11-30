@@ -178,7 +178,7 @@
         </button>
       </div>
       <div class="modal-cuerpo">
-        <app-vista-unidad-militar [unidadMilitarData]="unidadMilitarSeleccionada" (cerrarModal)="cerrarModalVista()"></app-vista-unidad-militar>
+        <app-vista-unidad-militar [unidadMilitarData]="unidadMilitarSeleccionada" [cantidadCentrosCostos]="unidadMilitarSeleccionada ? cantidadCentrosCostos(unidadMilitarSeleccionada) : null" (cerrarModal)="cerrarModalVista()"></app-vista-unidad-militar>
       </div>
     </div>
   </div>
