@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
-import { HistorialEquipTranspApoyAtencPrevEmergDesastI, HistorialEquipTranspApoyAtencPrevEmergDesastMsj } from '../../../../../interfaces/dinco/equipos-transportes/historial-equip-transp-apoy-atenc-prev-emerg-desast/historial-equip-transp-apoy-atenc-prev-emerg-desast.interface';
-import { ApoyosAtencPrevEmergDesastI } from '../../../../../interfaces/digei/gestion-riesgo/apoyos-atenc-prev-emerg-desast/apoyos-atenc-prev-emerg-desast.interface';
+import { HistorialEquipTranspApoyObrRedMitigGestRiesgDesastI, HistorialEquipTranspApoyObrRedMitigGestRiesgDesastMsj } from '../../../../../interfaces/dinco/equipos-transportes/historial-equip-transp-apoy-obr-red-mitig-riesg-desast/historial-equip-transp-apoy-obr-red-mitig-riesg-desast.interface';
+import { ApoyosObrRedMitigGestRiesgDesastI } from '../../../../../interfaces/digei/gestion-riesgo/apoyos-obr-red-mitig-gest-riesg-desast/apoyos-obr-red-mitig-gest-riesg-desast.interface';
 import { EquiposIngenierosI } from '../../../../../interfaces/dinco/equipos-ingenieros/equipos-ingenieros.interface';
 import { ClasificacionesEquiposIngenierosI } from '../../../../../interfaces/dinco/clasificaciones-equipos-ingenieros/clasificaciones-equipos-ingenieros.interface';
 import { SubclasificacionesEquiposIngenierosI } from '../../../../../interfaces/dinco/clasificaciones-equipos-ingenieros/subclasificaciones-equipos-ingenieros/subclasificaciones-equipos-ingenieros.interface';
@@ -12,25 +12,25 @@ import { SubclasificacionesEquiposIngenierosService } from '../../../../../servi
 import { ElementosSubclasificacionesEquiposIngenierosService } from '../../../../../services/dinco/elementos-subclasificaciones-equipos-ingenieros/elementos-subclasificaciones-equipos-ingenieros.service';
 import { LineasEquiposIngenierosI } from '../../../../../interfaces/dinco/lineas-equipos-ingenieros/lineas-equipos-ingenieros.interface';
 import { LineasEquiposIngenierosService } from '../../../../../services/dinco/lineas-equipos-ingenieros/lineas-equipos-ingenieros.service';
-import { HistorialEquipTranspApoyAtencPrevEmergDesastService } from '../../../../../services/dinco/equipos-transportes/historial-equip-transp-apoy-atenc-prev-emerg-desast/historial-equip-transp-apoy-atenc-prev-emerg-desast.service';
-import { ApoyosAtencPrevEmergDesastService } from '../../../../../services/digei/gestion-riesgo/apoyos-atenc-prev-emerg-desast/apoyos-atenc-prev-emerg-desast.service';
+import { HistorialEquipTranspApoyObrRedMitigGestRiesgDesastService } from '../../../../../services/dinco/equipos-transportes/historial-equip-transp-apoy-obr-red-mitig-riesg-desast/historial-equip-transp-apoy-obr-red-mitig-riesg-desast.service';
+import { ApoyosObrRedMitigGestRiesgDesastService } from '../../../../../services/digei/gestion-riesgo/apoyos-obr-red-mitig-gest-riesg-desast/apoyos-obr-red-mitig-gest-riesg-desast.service';
 import { EquiposIngenierosService } from '../../../../../services/dinco/equipos-ingenieros/equipos-ingenieros.service';
 import { SemaforoContadoresComponent } from '../../../../../shared/components/semaforo-contadores/semaforo-contadores.component';
 import { CLASIFICACION_EQUIPOS_TRANSPORTES, SUBCLASIFICACION_EQUIPOS_TRANSPORTES, esEquipoTransporte } from '../../equipos-transportes.constantes';
-import { AddUpdDelHistEqTrApAtencPrevEmergDesastComponent } from '../add-upd-del-hist-eq-tr-ap-atenc-prev-emerg-desast/add-upd-del-hist-eq-tr-ap-atenc-prev-emerg-desast.component';
-import { VistaHistEqTrApoyAtencPrevComponent } from '../vista-hist-eq-tr-apoy-atenc-prev/vista-hist-eq-tr-apoy-atenc-prev.component';
+import { AddUpdDelHistEqTrApObrRedMitRsgDesastComponent } from '../add-upd-del-hist-eq-tr-ap-obr-red-mit-rsg-desast/add-upd-del-hist-eq-tr-ap-obr-red-mit-rsg-desast.component';
+import { VistaHistEqTrApoyObrRedMitRsgDesastComponent } from '../vista-hist-eq-tr-apoy-obr-red-mit-rsg-desast/vista-hist-eq-tr-apoy-obr-red-mit-rsg-desast.component';
 
-//HISTORIAL DE EQUIPOS DE TRANSPORTE DE APOYOS DE ATENCIÓN Y PREVENCIÓN DE EMERGENCIAS Y DESASTRES, VISTO DESDE DINCO: A DIFERENCIA DEL
+//HISTORIAL DE EQUIPOS DE TRANSPORTE DE APOYOS A OBRAS, REDUCCIÓN Y MITIGACIÓN DE GESTIÓN DEL RIESGO, VISTO DESDE DINCO: A DIFERENCIA DEL
 //HISTORIAL DE DIGEI (MODAL DE UN SOLO APOYO), AQUÍ SE LISTAN LOS EQUIPOS DE TODOS LOS APOYOS Y EL APOYO SE ELIGE EN EL FORMULARIO.
 @Component({
-  selector: 'app-listado-hist-eq-tr-apoy-atenc-prev',
+  selector: 'app-listado-hist-eq-tr-apoy-obr-red-mit-rsg-desast',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, SemaforoContadoresComponent, AddUpdDelHistEqTrApAtencPrevEmergDesastComponent, VistaHistEqTrApoyAtencPrevComponent],
-  templateUrl: './listado-hist-eq-tr-apoy-atenc-prev.component.html',
-  styleUrl: './listado-hist-eq-tr-apoy-atenc-prev.component.scss',
+  imports: [CommonModule, ReactiveFormsModule, SemaforoContadoresComponent, AddUpdDelHistEqTrApObrRedMitRsgDesastComponent, VistaHistEqTrApoyObrRedMitRsgDesastComponent],
+  templateUrl: './listado-hist-eq-tr-apoy-obr-red-mit-rsg-desast.component.html',
+  styleUrl: './listado-hist-eq-tr-apoy-obr-red-mit-rsg-desast.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class ListadoHistEqTrApoyAtencPrevComponent implements OnInit, OnDestroy {
+export class ListadoHistEqTrApoyObrRedMitRsgDesastComponent implements OnInit, OnDestroy {
   private readonly fb = inject(FormBuilder);
   form = this.fb.group({
     keyword: [''],
@@ -50,10 +50,10 @@ export class ListadoHistEqTrApoyAtencPrevComponent implements OnInit, OnDestroy 
 
   //EL BACKEND SOLO BUSCA LA PALABRA CLAVE EN EL NÚMERO DE REGISTRO Y NO FILTRA POR APOYO, ASÍ QUE SE TRAE EL HISTORIAL COMPLETO UNA
   //VEZ Y LA BÚSQUEDA, LOS COMBOS Y LA PAGINACIÓN SE HACEN SOBRE ESTA LISTA (MISMO CRITERIO DEL HISTORIAL DE DIGEI):
-  private historialCompleto: HistorialEquipTranspApoyAtencPrevEmergDesastI[] = [];
-  registros: HistorialEquipTranspApoyAtencPrevEmergDesastI[] = [];
+  private historialCompleto: HistorialEquipTranspApoyObrRedMitigGestRiesgDesastI[] = [];
+  registros: HistorialEquipTranspApoyObrRedMitigGestRiesgDesastI[] = [];
   //CATÁLOGOS PARA LOS COMBOS DEL FILTRO Y DEL FORMULARIO:
-  apoyos: ApoyosAtencPrevEmergDesastI[] = [];
+  apoyos: ApoyosObrRedMitigGestRiesgDesastI[] = [];
   equiposIngenieros: EquiposIngenierosI[] = [];
   total = 0;
   pagina = 0;
@@ -62,14 +62,14 @@ export class ListadoHistEqTrApoyAtencPrevComponent implements OnInit, OnDestroy 
   vista = false;
   guardando = false;
   modo: 'guardar' | 'modificar' | 'eliminar' = 'guardar';
-  seleccionado: HistorialEquipTranspApoyAtencPrevEmergDesastI | null = null;
+  seleccionado: HistorialEquipTranspApoyObrRedMitigGestRiesgDesastI | null = null;
   toast = '';
   toastTipo: 'exito' | 'error' = 'exito';
   private toastTimer: ReturnType<typeof setTimeout> | null = null;
 
   constructor(
-    private readonly service: HistorialEquipTranspApoyAtencPrevEmergDesastService,
-    private readonly apoyosService: ApoyosAtencPrevEmergDesastService,
+    private readonly service: HistorialEquipTranspApoyObrRedMitigGestRiesgDesastService,
+    private readonly apoyosService: ApoyosObrRedMitigGestRiesgDesastService,
     private readonly equiposIngenierosService: EquiposIngenierosService,
     private readonly clasificacionesEquiposIngenierosService: ClasificacionesEquiposIngenierosService,
     private readonly subclasificacionesEquiposIngenierosService: SubclasificacionesEquiposIngenierosService,
@@ -120,9 +120,9 @@ export class ListadoHistEqTrApoyAtencPrevComponent implements OnInit, OnDestroy 
   }
 
   private cargarCatalogos(): void {
-    this.apoyosService.findAllSupportsAttentionPreventionEmergenciesDisasters(undefined, undefined, undefined, undefined, 'idApoyoAtencPrevEmergDesast', 'DESC').subscribe({
+    this.apoyosService.findAllSupportsWorksReductionMitigationRiskManagementDisasters(undefined, undefined, undefined, 'idApoyoObrRedMitigGestRiesgDesast', 'DESC').subscribe({
       next: apoyos => { this.apoyos = apoyos ?? []; this.cdr.markForCheck(); },
-      error: err => console.error('ERROR AL CARGAR LOS APOYOS DE ATENCIÓN Y PREVENCIÓN DE EMERGENCIAS: ', err)
+      error: err => console.error('ERROR AL CARGAR LOS APOYOS A OBRAS, REDUCCIÓN Y MITIGACIÓN DE GESTIÓN DEL RIESGO: ', err)
     });
     //EL COMBO DEL FORMULARIO SOLO OFRECE EQUIPOS DE TRANSPORTE (EL BACKEND FILTRA POR NOMBRE DE CLASIFICACIÓN Y SUBCLASIFICACIÓN):
     this.equiposIngenierosService.findAllEngineerEquipments(undefined, undefined, undefined, CLASIFICACION_EQUIPOS_TRANSPORTES, SUBCLASIFICACION_EQUIPOS_TRANSPORTES, undefined, undefined, 'denominacionEquipoIngeniero', 'ASC').subscribe({
@@ -148,13 +148,13 @@ export class ListadoHistEqTrApoyAtencPrevComponent implements OnInit, OnDestroy 
   }
 
   private cargarHistorial(): void {
-    this.service.findAllTransportEquipmentHistoriesOfSupports(undefined, undefined, CLASIFICACION_EQUIPOS_TRANSPORTES, SUBCLASIFICACION_EQUIPOS_TRANSPORTES, undefined, undefined, 'idHistorialEquipTranspApoyAtencPrevEmergDesast', 'DESC').subscribe({
+    this.service.findAllTransportEquipmentHistoriesOfSupports(undefined, undefined, CLASIFICACION_EQUIPOS_TRANSPORTES, SUBCLASIFICACION_EQUIPOS_TRANSPORTES, undefined, undefined, 'idHistorialEquipTranspApoyObrRedMitigGestRiesgDesast', 'DESC').subscribe({
       next: registros => {
         this.historialCompleto = registros ?? [];
         this.listar();
       },
       error: err => {
-        console.error('ERROR AL CARGAR EL HISTORIAL DE EQUIPOS DE TRANSPORTE DE APOYOS DE ATENCIÓN Y PREVENCIÓN: ', err);
+        console.error('ERROR AL CARGAR EL HISTORIAL DE EQUIPOS DE TRANSPORTE DE APOYOS A OBRAS, REDUCCIÓN Y MITIGACIÓN: ', err);
         this.mostrarToast('error', 'No se pudo cargar el historial de equipos de transporte.');
       }
     });
@@ -171,12 +171,12 @@ export class ListadoHistEqTrApoyAtencPrevComponent implements OnInit, OnDestroy 
     const linea = String(this.form.value.cboxNombreLineaEquipoIngenieroSeleccionado || '');
     const filtrados = this.historialCompleto.filter(registro => {
       const coincideKeyword = !keyword || [
-        registro.numRegHistorialEquipTranspApoyAtencPrevEmergDesast,
+        registro.numRegHistorialEquipTranspApoyObrRedMitigGestRiesgDesast,
         registro.numeroPlacaEquipoTransporte,
         registro.equipoIngenieroDTO?.denominacionEquipoIngeniero,
-        registro.apoyoAtencPrevEmergDesastDTO?.codigoRadicadoApoyoAtencPrevEmergDesast
+        registro.apoyoObrRedMitigGestRiesgDesastDTO?.codigoRadicadoApoyoObrRedMitigGestRiesgDesast
       ].some(valor => String(valor ?? '').toUpperCase().includes(keyword));
-      const coincideApoyo = !idApoyo || registro.apoyoAtencPrevEmergDesastDTO?.idApoyoAtencPrevEmergDesast === idApoyo;
+      const coincideApoyo = !idApoyo || registro.apoyoObrRedMitigGestRiesgDesastDTO?.idApoyoObrRedMitigGestRiesgDesast === idApoyo;
       const coincideClasificacion = !clasificacion || String(registro.clasificacionEquipoIngenieroDTO?.nombreClasificacionEquipoIngeniero ?? '') === clasificacion;
       const coincideSubclasificacion = !subclasificacion || String(registro.subclasificacionEquipoIngenieroDTO?.nombreSubclasificacionEquipoIngeniero ?? '') === subclasificacion;
       const coincideElemento = !elemento || String(registro.elementoSubclasificacionEquipoIngenieroDTO?.nombreElementoSubclasificacionEquipoIngeniero ?? '') === elemento;
@@ -193,13 +193,13 @@ export class ListadoHistEqTrApoyAtencPrevComponent implements OnInit, OnDestroy 
   paginas(): number { return Math.max(1, Math.ceil(this.total / this.cantidad)); }
   cambiarCantidad(): void { this.cantidad = Number(this.form.value.cantidad); this.buscar(); }
   cambiarPagina(pagina: number): void { this.pagina = pagina; this.listar(); }
-  abrir(modo: 'guardar' | 'modificar' | 'eliminar', registro: HistorialEquipTranspApoyAtencPrevEmergDesastI | null = null): void { this.modo = modo; this.seleccionado = registro; this.modal = true; }
-  ver(registro: HistorialEquipTranspApoyAtencPrevEmergDesastI): void { this.seleccionado = registro; this.vista = true; }
+  abrir(modo: 'guardar' | 'modificar' | 'eliminar', registro: HistorialEquipTranspApoyObrRedMitigGestRiesgDesastI | null = null): void { this.modo = modo; this.seleccionado = registro; this.modal = true; }
+  ver(registro: HistorialEquipTranspApoyObrRedMitigGestRiesgDesastI): void { this.seleccionado = registro; this.vista = true; }
   cerrar(): void { if (this.guardando) return; this.modal = false; this.vista = false; this.seleccionado = null; }
 
-  guardar(registro: HistorialEquipTranspApoyAtencPrevEmergDesastI): void {
+  guardar(registro: HistorialEquipTranspApoyObrRedMitigGestRiesgDesastI): void {
     if (this.guardando) return;
-    const modificar = !!registro.idHistorialEquipTranspApoyAtencPrevEmergDesast;
+    const modificar = !!registro.idHistorialEquipTranspApoyObrRedMitigGestRiesgDesast;
     const mensajeError = modificar ? 'Error al modificar el equipo de transporte del historial.' : 'Error al agregar el equipo de transporte al historial.';
     this.guardando = true;
     (modificar ? this.service.updateTransportEquipmentHistoryOfSupport(registro) : this.service.addTransportEquipmentHistoryOfSupport(registro)).subscribe({
@@ -218,7 +218,7 @@ export class ListadoHistEqTrApoyAtencPrevComponent implements OnInit, OnDestroy 
   }
 
   //EL BACKEND RESPONDE HTTP 200 CON banderaexito=false CUANDO NO GUARDA; EN ESE CASO SE MUESTRA EL ERROR Y SE DEJA EL MODAL ABIERTO:
-  private procesarRespuesta(respuesta: HistorialEquipTranspApoyAtencPrevEmergDesastMsj, mensajeExito: string, mensajeError: string): void {
+  private procesarRespuesta(respuesta: HistorialEquipTranspApoyObrRedMitigGestRiesgDesastMsj, mensajeExito: string, mensajeError: string): void {
     this.guardando = false;
     if (respuesta.banderaexito === false) {
       this.mostrarToast('error', respuesta.mensaje || mensajeError);

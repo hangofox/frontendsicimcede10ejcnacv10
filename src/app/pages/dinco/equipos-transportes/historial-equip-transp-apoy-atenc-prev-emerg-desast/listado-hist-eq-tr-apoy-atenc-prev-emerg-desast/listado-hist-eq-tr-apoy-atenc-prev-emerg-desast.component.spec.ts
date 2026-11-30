@@ -2,15 +2,15 @@ import { TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideRouter } from '@angular/router';
-import { ListadoHistEqTrApoyAtencPrevComponent } from './listado-hist-eq-tr-apoy-atenc-prev.component';
+import { ListadoHistEqTrApoyAtencPrevEmergDesastComponent } from './listado-hist-eq-tr-apoy-atenc-prev-emerg-desast.component';
 
-describe('ListadoHistEqTrApoyAtencPrevComponent', () => {
+describe('ListadoHistEqTrApoyAtencPrevEmergDesastComponent', () => {
   it('debe crearse', async () => {
     await TestBed.configureTestingModule({
-      imports: [ListadoHistEqTrApoyAtencPrevComponent],
+      imports: [ListadoHistEqTrApoyAtencPrevEmergDesastComponent],
       providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])]
     }).compileComponents();
 
-    expect(TestBed.createComponent(ListadoHistEqTrApoyAtencPrevComponent).componentInstance).toBeTruthy();
+    expect(TestBed.createComponent(ListadoHistEqTrApoyAtencPrevEmergDesastComponent).componentInstance).toBeTruthy();
   });
 });

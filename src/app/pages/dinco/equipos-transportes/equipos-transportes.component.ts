@@ -18,8 +18,8 @@ interface OpcionEquiposTransportes {
 })
 export class EquiposTransportesComponent {
   readonly opciones: OpcionEquiposTransportes[] = [
-    { titulo: 'Historial de equipos de transporte de apoyo de atención y prevención de emergencias', ruta: '/dinco/equipos-transportes/historial-equip-transp-apoy-atenc-prev-emerg-desast/listado-hist-eq-tr-apoy-atenc-prev' },
-    { titulo: 'Historial de equipos de transporte de apoyo a obras, reducción y mitigación de gestión del riesgo', ruta: '/dinco/equipos-transportes/historial-equip-transp-apoy-obr-red-mitig-riesg-desast/listado-hist-eq-tr-apoy-obr-red-mitig' },
+    { titulo: 'Historial de equipos de transporte de apoyo de atención y prevención de emergencias', ruta: '/dinco/equipos-transportes/historial-equip-transp-apoy-atenc-prev-emerg-desast/listado-hist-eq-tr-apoy-atenc-prev-emerg-desast' },
+    { titulo: 'Historial de equipos de transporte de apoyo a obras, reducción y mitigación de gestión del riesgo', ruta: '/dinco/equipos-transportes/historial-equip-transp-apoy-obr-red-mitig-riesg-desast/listado-hist-eq-tr-apoy-obr-red-mit-rsg-desast' },
     { titulo: 'Proyecciones de técnico-mecánicas de equipos de transporte', ruta: '/dinco/equipos-transportes/proyecciones-tecnicomecanicas-equip-transp/listado-proy-tecnicomec-equip-transp' }
   ];
 }

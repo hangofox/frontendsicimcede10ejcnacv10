@@ -1,15 +1,15 @@
 import { TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
-import { VistaHistEqTrApoyObrRedMitigComponent } from './vista-hist-eq-tr-apoy-obr-red-mitig.component';
+import { VistaHistEqTrApoyObrRedMitRsgDesastComponent } from './vista-hist-eq-tr-apoy-obr-red-mit-rsg-desast.component';
 
-describe('VistaHistEqTrApoyObrRedMitigComponent', () => {
+describe('VistaHistEqTrApoyObrRedMitRsgDesastComponent', () => {
   it('debe crearse', async () => {
     await TestBed.configureTestingModule({
-      imports: [VistaHistEqTrApoyObrRedMitigComponent],
+      imports: [VistaHistEqTrApoyObrRedMitRsgDesastComponent],
       providers: [provideHttpClient(), provideHttpClientTesting()]
     }).compileComponents();
 
-    expect(TestBed.createComponent(VistaHistEqTrApoyObrRedMitigComponent).componentInstance).toBeTruthy();
+    expect(TestBed.createComponent(VistaHistEqTrApoyObrRedMitRsgDesastComponent).componentInstance).toBeTruthy();
   });
 });
