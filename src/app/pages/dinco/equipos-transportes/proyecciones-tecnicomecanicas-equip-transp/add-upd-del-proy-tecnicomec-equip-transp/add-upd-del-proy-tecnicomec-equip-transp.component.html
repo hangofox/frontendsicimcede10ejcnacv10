@@ -8,19 +8,22 @@
       <div class="seccion-titulo">Equipo de transporte</div>
       <div class="form-grid">
         <div class="form-group">
-          <label for="ptet-equipo">Equipo de transporte (*)</label>
-          <select id="ptet-equipo" formControlName="equipoIngenieroSeleccionado" (change)="onCambioEquipoIngeniero()" [class.invalido]="campoInvalido('equipoIngenieroSeleccionado')">
-            <option value="">-- Seleccione --</option>
-            @for (equipo of equiposIngenieros; track equipo.idEquipoIngeniero) {
-              <option [value]="equipo.idEquipoIngeniero">{{ equipo.denominacionEquipoIngeniero }} ({{ equipo.numeroInventarioEquipoIngeniero }})</option>
-            }
-          </select>
-          @if (campoInvalido('equipoIngenieroSeleccionado')) { <span class="error-campo">Seleccione el equipo.</span> }
+          <label for="ptet-equipo">N.° de inventario del equipo de transporte (*)</label>
+          <!-- [?] ABRE EL MICROLISTADO DE EQUIPOS DE TRANSPORTE; LA CAJA ES DE SOLO LECTURA -->
+          <div class="fila-seleccion">
+            <button type="button" class="btn-cargar-seleccion" title="Cargar el equipo desde el listado de equipos de transporte."
+              [disabled]="modo === 'eliminar' || guardando" (click)="abrirMicrolistadoEquiposIngenieros()">?</button>
+            <input id="ptet-equipo" formControlName="numeroInventarioEquipoTransporte" placeholder="Seleccione el equipo con [?]" readonly
+              [class.invalido]="campoInvalido('numeroInventarioEquipoTransporte')">
+          </div>
+          @if (campoInvalido('numeroInventarioEquipoTransporte')) { <span class="error-campo">Seleccione el equipo de transporte.</span> }
           @if (equipoNoEsTransporte && modo !== 'eliminar') { <span class="error-campo">Este registro tiene un equipo que no es de transporte; seleccione un equipo de transporte para guardarlo.</span> }
         </div>
+        <div class="form-group"><label for="ptet-denominacion">Equipo de transporte</label><input id="ptet-denominacion" formControlName="denominacionEquipoTransporte" placeholder="Se toma del equipo seleccionado"></div>
         <div class="form-group"><label for="ptet-clasificacion">Clasificación</label><input id="ptet-clasificacion" formControlName="clasificacion" placeholder="Se toma del equipo seleccionado"></div>
         <div class="form-group"><label for="ptet-subclasificacion">Subclasificación</label><input id="ptet-subclasificacion" formControlName="subclasificacion" placeholder="Se toma del equipo seleccionado"></div>
         <div class="form-group"><label for="ptet-elemento">Elemento de la subclasificación</label><input id="ptet-elemento" formControlName="elemento" placeholder="Se toma del equipo seleccionado"></div>
+        <div class="form-group"><label for="ptet-linea">Línea</label><input id="ptet-linea" formControlName="linea" placeholder="Se toma del equipo seleccionado"></div>
       </div>
     </div>
 
@@ -55,3 +58,20 @@
     </div>
   </form>
 </div>
+
+<!-- MICROLISTADO DE EQUIPOS DE TRANSPORTE, SOBRE EL FORMULARIO -->
+@if (modalMicrolistadoEquiposIngenierosVisible) {
+  <div class="modal-interno-microlistado" (click)="cerrarMicrolistadoEquiposIngenieros()">
+    <div class="modal-caja-microlistado" (click)="$event.stopPropagation()">
+      <div class="modal-header-microlistado">
+        <h3>Seleccione el equipo de transporte</h3>
+        <button type="button" class="modal-cerrar-microlistado" (click)="cerrarMicrolistadoEquiposIngenieros()">×</button>
+      </div>
+      <div class="modal-cuerpo-microlistado">
+        <app-microlistado-equipos-ingenieros
+          (seleccionarEquipoTransporte)="equipoTransporteSeleccionadoDelMicrolistado($event)"
+          (cerrarModal)="cerrarMicrolistadoEquiposIngenieros()" />
+      </div>
+    </div>
+  </div>
+}

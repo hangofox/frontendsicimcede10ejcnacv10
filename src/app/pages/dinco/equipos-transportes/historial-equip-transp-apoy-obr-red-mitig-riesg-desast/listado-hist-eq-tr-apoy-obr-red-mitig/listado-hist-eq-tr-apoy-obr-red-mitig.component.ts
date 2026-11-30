@@ -17,7 +17,7 @@ import { ApoyosObrRedMitigGestRiesgDesastService } from '../../../../../services
 import { EquiposIngenierosService } from '../../../../../services/dinco/equipos-ingenieros/equipos-ingenieros.service';
 import { SemaforoContadoresComponent } from '../../../../../shared/components/semaforo-contadores/semaforo-contadores.component';
 import { CLASIFICACION_EQUIPOS_TRANSPORTES, SUBCLASIFICACION_EQUIPOS_TRANSPORTES, esEquipoTransporte } from '../../equipos-transportes.constantes';
-import { AddUpdDelHistEqTrApoyObrRedMitigComponent } from '../add-upd-del-hist-eq-tr-apoy-obr-red-mitig/add-upd-del-hist-eq-tr-apoy-obr-red-mitig.component';
+import { AddUpdDelHistEqTrApObrRedMitRsgDesastComponent } from '../add-upd-del-hist-eq-tr-ap-obr-red-mit-rsg-desast/add-upd-del-hist-eq-tr-ap-obr-red-mit-rsg-desast.component';
 import { VistaHistEqTrApoyObrRedMitigComponent } from '../vista-hist-eq-tr-apoy-obr-red-mitig/vista-hist-eq-tr-apoy-obr-red-mitig.component';
 
 //HISTORIAL DE EQUIPOS DE TRANSPORTE DE APOYOS A OBRAS, REDUCCIÓN Y MITIGACIÓN DE GESTIÓN DEL RIESGO, VISTO DESDE DINCO: A DIFERENCIA DEL
@@ -25,7 +25,7 @@ import { VistaHistEqTrApoyObrRedMitigComponent } from '../vista-hist-eq-tr-apoy-
 @Component({
   selector: 'app-listado-hist-eq-tr-apoy-obr-red-mitig',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, SemaforoContadoresComponent, AddUpdDelHistEqTrApoyObrRedMitigComponent, VistaHistEqTrApoyObrRedMitigComponent],
+  imports: [CommonModule, ReactiveFormsModule, SemaforoContadoresComponent, AddUpdDelHistEqTrApObrRedMitRsgDesastComponent, VistaHistEqTrApoyObrRedMitigComponent],
   templateUrl: './listado-hist-eq-tr-apoy-obr-red-mitig.component.html',
   styleUrl: './listado-hist-eq-tr-apoy-obr-red-mitig.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush

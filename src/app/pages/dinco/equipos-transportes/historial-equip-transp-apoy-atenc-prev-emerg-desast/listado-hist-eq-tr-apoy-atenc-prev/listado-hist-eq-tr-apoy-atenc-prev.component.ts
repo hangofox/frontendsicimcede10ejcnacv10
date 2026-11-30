@@ -17,7 +17,7 @@ import { ApoyosAtencPrevEmergDesastService } from '../../../../../services/digei
 import { EquiposIngenierosService } from '../../../../../services/dinco/equipos-ingenieros/equipos-ingenieros.service';
 import { SemaforoContadoresComponent } from '../../../../../shared/components/semaforo-contadores/semaforo-contadores.component';
 import { CLASIFICACION_EQUIPOS_TRANSPORTES, SUBCLASIFICACION_EQUIPOS_TRANSPORTES, esEquipoTransporte } from '../../equipos-transportes.constantes';
-import { AddUpdDelHistEqTrApoyAtencPrevComponent } from '../add-upd-del-hist-eq-tr-apoy-atenc-prev/add-upd-del-hist-eq-tr-apoy-atenc-prev.component';
+import { AddUpdDelHistEqTrApAtencPrevEmergDesastComponent } from '../add-upd-del-hist-eq-tr-ap-atenc-prev-emerg-desast/add-upd-del-hist-eq-tr-ap-atenc-prev-emerg-desast.component';
 import { VistaHistEqTrApoyAtencPrevComponent } from '../vista-hist-eq-tr-apoy-atenc-prev/vista-hist-eq-tr-apoy-atenc-prev.component';
 
 //HISTORIAL DE EQUIPOS DE TRANSPORTE DE APOYOS DE ATENCIÓN Y PREVENCIÓN DE EMERGENCIAS Y DESASTRES, VISTO DESDE DINCO: A DIFERENCIA DEL
@@ -25,7 +25,7 @@ import { VistaHistEqTrApoyAtencPrevComponent } from '../vista-hist-eq-tr-apoy-at
 @Component({
   selector: 'app-listado-hist-eq-tr-apoy-atenc-prev',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, SemaforoContadoresComponent, AddUpdDelHistEqTrApoyAtencPrevComponent, VistaHistEqTrApoyAtencPrevComponent],
+  imports: [CommonModule, ReactiveFormsModule, SemaforoContadoresComponent, AddUpdDelHistEqTrApAtencPrevEmergDesastComponent, VistaHistEqTrApoyAtencPrevComponent],
   templateUrl: './listado-hist-eq-tr-apoy-atenc-prev.component.html',
   styleUrl: './listado-hist-eq-tr-apoy-atenc-prev.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush

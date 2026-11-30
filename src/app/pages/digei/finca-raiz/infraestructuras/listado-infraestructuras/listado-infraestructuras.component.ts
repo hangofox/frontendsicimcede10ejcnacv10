@@ -24,12 +24,12 @@ import { AddUpdDelInfraestructuraComponent } from '../add-upd-del-infraestructur
 import { VistaInfraestructuraComponent } from '../vista-infraestructura/vista-infraestructura.component';
 import { SemaforoContadoresComponent } from '../../../../../shared/components/semaforo-contadores/semaforo-contadores.component';
 import { OrdenarPorSiglaPipe } from '../../../../../shared/pipes/ordenar-por-sigla.pipe';
-import { ListadoAddUpdDelResponsablesInfraestComponent } from '../historial-responsables-infraest/listado-add-upd-del-responsables-infraest/listado-add-upd-del-responsables-infraest.component';
+import { MicrolistadoHistResponsablesInfraestComponent } from '../historial-responsables-infraest/microlistado-hist-responsables-infraest/microlistado-hist-responsables-infraest.component';
 
 @Component({
   selector: 'app-listado-infraestructuras',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, AddUpdDelInfraestructuraComponent, VistaInfraestructuraComponent, SemaforoContadoresComponent, OrdenarPorSiglaPipe, ListadoAddUpdDelResponsablesInfraestComponent],
+  imports: [CommonModule, ReactiveFormsModule, AddUpdDelInfraestructuraComponent, VistaInfraestructuraComponent, SemaforoContadoresComponent, OrdenarPorSiglaPipe, MicrolistadoHistResponsablesInfraestComponent],
   templateUrl: './listado-infraestructuras.component.html',
   styleUrl: './listado-infraestructuras.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush

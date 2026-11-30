@@ -1,15 +1,15 @@
 import { TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
-import { ListadoAddUpdDelResponsablesInfraestComponent } from './listado-add-upd-del-responsables-infraest.component';
+import { MicrolistadoEquiposIngenierosComponent } from './microlistado-equipos-ingenieros.component';
 
-describe('ListadoAddUpdDelResponsablesInfraestComponent', () => {
+describe('MicrolistadoEquiposIngenierosComponent', () => {
   it('debe crearse', async () => {
     await TestBed.configureTestingModule({
-      imports: [ListadoAddUpdDelResponsablesInfraestComponent],
+      imports: [MicrolistadoEquiposIngenierosComponent],
       providers: [provideHttpClient(), provideHttpClientTesting()]
     }).compileComponents();
 
-    expect(TestBed.createComponent(ListadoAddUpdDelResponsablesInfraestComponent).componentInstance).toBeTruthy();
+    expect(TestBed.createComponent(MicrolistadoEquiposIngenierosComponent).componentInstance).toBeTruthy();
   });
 });

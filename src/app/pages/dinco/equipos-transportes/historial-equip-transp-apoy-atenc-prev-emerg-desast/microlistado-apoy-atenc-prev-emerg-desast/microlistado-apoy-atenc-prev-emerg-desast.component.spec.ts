@@ -1,15 +1,15 @@
 import { TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
-import { AddUpdDelHistEqTrApoyObrRedMitigComponent } from './add-upd-del-hist-eq-tr-apoy-obr-red-mitig.component';
+import { MicrolistadoApoyAtencPrevEmergDesastComponent } from './microlistado-apoy-atenc-prev-emerg-desast.component';
 
-describe('AddUpdDelHistEqTrApoyObrRedMitigComponent', () => {
+describe('MicrolistadoApoyAtencPrevEmergDesastComponent', () => {
   it('debe crearse', async () => {
     await TestBed.configureTestingModule({
-      imports: [AddUpdDelHistEqTrApoyObrRedMitigComponent],
+      imports: [MicrolistadoApoyAtencPrevEmergDesastComponent],
       providers: [provideHttpClient(), provideHttpClientTesting()]
     }).compileComponents();
 
-    expect(TestBed.createComponent(AddUpdDelHistEqTrApoyObrRedMitigComponent).componentInstance).toBeTruthy();
+    expect(TestBed.createComponent(MicrolistadoApoyAtencPrevEmergDesastComponent).componentInstance).toBeTruthy();
   });
 });

@@ -4,6 +4,7 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ProyeccionesTecnicomecanicasEquipTranspI } from '../../../../../interfaces/dinco/equipos-transportes/proyecciones-tecnicomecanicas-equip-transp/proyecciones-tecnicomecanicas-equip-transp.interface';
 import { EquiposIngenierosI } from '../../../../../interfaces/dinco/equipos-ingenieros/equipos-ingenieros.interface';
 import { CLASIFICACION_EQUIPOS_TRANSPORTES, SUBCLASIFICACION_EQUIPOS_TRANSPORTES, esEquipoTransporte } from '../../equipos-transportes.constantes';
+import { MicrolistadoEquiposIngenierosComponent } from '../microlistado-equipos-ingenieros/microlistado-equipos-ingenieros.component';
 
 const dosDigitos = (valor: number): string => String(valor).padStart(2, '0');
 
@@ -44,81 +45,89 @@ export function formatearValorProyeccion(valor: unknown): string {
   return new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 }).format(numero);
 }
 
+//EL EQUIPO DE TRANSPORTE SE ELIGE EN EL MICROLISTADO QUE SE ABRE COMO UNA VENTANA SOBRE ESTE FORMULARIO (BOTÓN [?]) Y DEJA SU NÚMERO DE
+//INVENTARIO EN UNA CAJA DE SOLO LECTURA — MISMO PATRÓN QUE LOS HISTORIALES DE EQUIPOS DE TRANSPORTE Y MicrolistadoHistResponsablesInfraestComponent:
 @Component({
   selector: 'app-add-upd-del-proy-tecnicomec-equip-transp',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, MicrolistadoEquiposIngenierosComponent],
   templateUrl: './add-upd-del-proy-tecnicomec-equip-transp.component.html',
   styleUrl: './add-upd-del-proy-tecnicomec-equip-transp.component.scss'
 })
 export class AddUpdDelProyTecnicomecEquipTranspComponent implements OnChanges {
   @Input() modo: 'guardar' | 'modificar' | 'eliminar' = 'guardar';
   @Input() data: ProyeccionesTecnicomecanicasEquipTranspI | null = null;
-  @Input() equiposIngenieros: EquiposIngenierosI[] = [];
   @Input() guardando = false;
   @Output() cerrarModal = new EventEmitter<void>();
   @Output() guardar = new EventEmitter<ProyeccionesTecnicomecanicasEquipTranspI>();
   @Output() eliminar = new EventEmitter<number>();
 
   private readonly fb = inject(FormBuilder);
-  //LA CLASIFICACIÓN, LA SUBCLASIFICACIÓN Y EL ELEMENTO SE TOMAN DEL EQUIPO ELEGIDO, POR ESO SOLO SE MUESTRAN (BLOQUEADOS). EL VALOR
-  //SOLICITADO ADMITE DECIMALES CON PUNTO, COMO LOS DEMÁS VALORES GUARDADOS COMO TEXTO:
+  //EL NÚMERO DE INVENTARIO SOLO SE LLENA DESDE EL MICROLISTADO; LA DENOMINACIÓN, CLASIFICACIÓN, SUBCLASIFICACIÓN, ELEMENTO Y LÍNEA SE
+  //TOMAN DEL EQUIPO ELEGIDO, POR ESO SOLO SE MUESTRAN (BLOQUEADOS). EL VALOR SOLICITADO ADMITE DECIMALES CON PUNTO, COMO LOS DEMÁS
+  //VALORES GUARDADOS COMO TEXTO:
   form = this.fb.group({
-    equipoIngenieroSeleccionado: ['', Validators.required],
+    numeroInventarioEquipoTransporte: ['', Validators.required],
+    denominacionEquipoTransporte: [{ value: '', disabled: true }],
     clasificacion: [{ value: '', disabled: true }],
     subclasificacion: [{ value: '', disabled: true }],
     elemento: [{ value: '', disabled: true }],
+    linea: [{ value: '', disabled: true }],
     rubro: ['', [Validators.required, Validators.maxLength(255)]],
     valor: ['', [Validators.required, Validators.pattern(/^\d+(\.\d{1,2})?$/)]],
     fecha: ['', Validators.required]
   });
 
-  //EQUIPO DE INGENIEROS ELEGIDO; AL MODIFICAR, SI AÚN NO LLEGA EL CATÁLOGO, SE USA EL DEL REGISTRO:
-  get equipoIngenieroSeleccionado(): EquiposIngenierosI | null {
-    const idEquipoIngeniero = Number(this.form.getRawValue().equipoIngenieroSeleccionado);
-    if (!idEquipoIngeniero) return null;
-    return this.equiposIngenieros.find(equipo => equipo.idEquipoIngeniero === idEquipoIngeniero)
-      ?? (this.data?.equipoIngenieroDTO?.idEquipoIngeniero === idEquipoIngeniero ? this.data.equipoIngenieroDTO : null);
-  }
+  //EQUIPO ELEGIDO (EN EL MICROLISTADO O, AL MODIFICAR, EL DEL REGISTRO):
+  equipoTransporteSeleccionado: EquiposIngenierosI | null = null;
+  modalMicrolistadoEquiposIngenierosVisible = false;
 
   //SOLO SE ADMITEN EQUIPOS DE TRANSPORTE (EQUIPO DE COMBATE / EQUIPO DE TRANSPORTE); UN REGISTRO ANTERIOR CON OTRO EQUIPO NO SE DEJA
   //GUARDAR HASTA ELEGIR UNO DE TRANSPORTE:
   get equipoNoEsTransporte(): boolean {
-    const equipo = this.equipoIngenieroSeleccionado;
+    const equipo = this.equipoTransporteSeleccionado;
     return !!equipo && !esEquipoTransporte(equipo);
   }
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['data'] || changes['modo']) {
       const x = this.data;
-      const equipo = x?.equipoIngenieroDTO;
       this.form.reset({
-        equipoIngenieroSeleccionado: equipo?.idEquipoIngeniero ? String(equipo.idEquipoIngeniero) : '',
-        //POR DEFECTO, LA CLASIFICACIÓN Y LA SUBCLASIFICACIÓN DE LOS EQUIPOS DE TRANSPORTE:
-        clasificacion: String(equipo?.clasificacionEquipoIngenieroDTO?.nombreClasificacionEquipoIngeniero ?? CLASIFICACION_EQUIPOS_TRANSPORTES),
-        subclasificacion: String(equipo?.subclasificacionEquipoIngenieroDTO?.nombreSubclasificacionEquipoIngeniero ?? SUBCLASIFICACION_EQUIPOS_TRANSPORTES),
-        elemento: String(equipo?.elementoSubclasificacionEquipoIngenieroDTO?.nombreElementoSubclasificacionEquipoIngeniero ?? ''),
         rubro: String(x?.nombreYNumeroRubroProyeccionTecnicomecanicaEquipTransp ?? ''),
         valor: String(x?.valorSolicitadoProyeccionTecnicomecanicaEquipTransp ?? ''),
         fecha: fechaProyeccionParaInput(x?.fechaHMSProyeccionTecnicomecanicaEquipTransp) || fechaLocalParaInput(new Date())
       });
-      if (this.modo === 'eliminar') {
-        this.form.disable();
-      } else {
-        this.form.enable();
-        this.form.controls.clasificacion.disable();
-        this.form.controls.subclasificacion.disable();
-        this.form.controls.elemento.disable();
-      }
+      this.ponerEquipoTransporte(x?.equipoIngenieroDTO ?? null);
+      this.modalMicrolistadoEquiposIngenierosVisible = false;
+      if (this.modo === 'eliminar') this.form.disable();
+      else this.form.enable();
+      //LOS CAMPOS QUE SE TOMAN DEL EQUIPO SIEMPRE QUEDAN BLOQUEADOS:
+      ['denominacionEquipoTransporte', 'clasificacion', 'subclasificacion', 'elemento', 'linea']
+        .forEach(nombreCampo => this.form.get(nombreCampo)?.disable());
     }
   }
 
-  onCambioEquipoIngeniero(): void {
-    const equipo = this.equipoIngenieroSeleccionado;
+  //MICROLISTADO DE EQUIPOS DE TRANSPORTE:
+  abrirMicrolistadoEquiposIngenieros(): void { if (this.modo !== 'eliminar' && !this.guardando) this.modalMicrolistadoEquiposIngenierosVisible = true; }
+  cerrarMicrolistadoEquiposIngenieros(): void { this.modalMicrolistadoEquiposIngenierosVisible = false; }
+
+  //RECIBE EL EQUIPO ELEGIDO EN EL MICROLISTADO Y DEJA SU NÚMERO DE INVENTARIO EN LA CAJA DE TEXTO:
+  equipoTransporteSeleccionadoDelMicrolistado(equipo: EquiposIngenierosI): void {
+    this.ponerEquipoTransporte(equipo);
+    this.form.controls.numeroInventarioEquipoTransporte.markAsTouched();
+    this.cerrarMicrolistadoEquiposIngenieros();
+  }
+
+  private ponerEquipoTransporte(equipo: EquiposIngenierosI | null): void {
+    this.equipoTransporteSeleccionado = equipo;
     this.form.patchValue({
+      numeroInventarioEquipoTransporte: String(equipo?.numeroInventarioEquipoIngeniero ?? ''),
+      denominacionEquipoTransporte: String(equipo?.denominacionEquipoIngeniero ?? ''),
+      //POR DEFECTO, LA CLASIFICACIÓN Y LA SUBCLASIFICACIÓN DE LOS EQUIPOS DE TRANSPORTE:
       clasificacion: String(equipo?.clasificacionEquipoIngenieroDTO?.nombreClasificacionEquipoIngeniero ?? CLASIFICACION_EQUIPOS_TRANSPORTES),
       subclasificacion: String(equipo?.subclasificacionEquipoIngenieroDTO?.nombreSubclasificacionEquipoIngeniero ?? SUBCLASIFICACION_EQUIPOS_TRANSPORTES),
-      elemento: String(equipo?.elementoSubclasificacionEquipoIngenieroDTO?.nombreElementoSubclasificacionEquipoIngeniero ?? '')
+      elemento: String(equipo?.elementoSubclasificacionEquipoIngenieroDTO?.nombreElementoSubclasificacionEquipoIngeniero ?? ''),
+      linea: String(equipo?.elementoSubclasificacionEquipoIngenieroDTO?.lineaEquipoIngenieroDTO?.nombreLineaEquipoIngeniero ?? '')
     });
   }
 
@@ -128,7 +137,7 @@ export class AddUpdDelProyTecnicomecEquipTranspComponent implements OnChanges {
   }
 
   enviar(): void {
-    const equipo = this.equipoIngenieroSeleccionado;
+    const equipo = this.equipoTransporteSeleccionado;
     if (this.guardando || this.form.invalid || !equipo || !esEquipoTransporte(equipo)) {
       this.form.markAllAsTouched();
       return;

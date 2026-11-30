@@ -19,14 +19,14 @@ import { VistaHistorialResponsablesInfraestComponent } from '../vista-historial-
 import { MicrolistadoResponsablesComponent } from '../../../../../panel-control/responsables/microlistado-responsables/microlistado-responsables.component';
 
 @Component({
-  selector: 'app-listado-add-upd-del-responsables-infraest',
+  selector: 'app-microlistado-hist-responsables-infraest',
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule, VistaHistorialResponsablesInfraestComponent, MicrolistadoResponsablesComponent],
-  templateUrl: './listado-add-upd-del-responsables-infraest.component.html',
-  styleUrl: './listado-add-upd-del-responsables-infraest.component.scss',
+  templateUrl: './microlistado-hist-responsables-infraest.component.html',
+  styleUrl: './microlistado-hist-responsables-infraest.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class ListadoAddUpdDelResponsablesInfraestComponent implements OnChanges, OnDestroy {
+export class MicrolistadoHistResponsablesInfraestComponent implements OnChanges, OnDestroy {
   @Input({ required: true }) infraestructura!: InfraestructurasI;
 
   historiales: HistorialResponsablesInfraestI[] = [];
