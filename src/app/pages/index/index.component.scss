@@ -6,7 +6,10 @@
 
 .aplicacion {
   width: 100%;
-  min-height: 100dvh;
+  //EQUIVALE AL ZOOM DEL NAVEGADOR (VER --zoom-sitio EN styles.scss). EL ALTO MÍNIMO SE DIVIDE POR EL MISMO
+  //FACTOR PORQUE 'zoom' TAMBIÉN REDUCE LAS UNIDADES dvh; ASÍ EL CONTENEDOR SIGUE LLENANDO TODA LA VENTANA.
+  zoom: var(--zoom-sitio, 1);
+  min-height: calc(100dvh / var(--zoom-sitio, 1));
   display: flex;
   flex-direction: column;
   //SE RECORTA CON 'clip' Y NO CON 'hidden': 'overflow-x: hidden' CONVIERTE EL EJE VERTICAL EN 'auto' Y ESTE

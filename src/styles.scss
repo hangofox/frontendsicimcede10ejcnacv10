@@ -6,8 +6,16 @@
   --sicim-border: #b9b9b9;
   --sicim-white: #ffffff;
   --sicim-focus: #5c6f58;
+  //ESCALA DEL ÁREA AUTENTICADA (.aplicacion EN index.component.scss). EN PANTALLAS DE PC AL 100 % EL DISEÑO SE
+  //VEÍA GRANDE Y HABÍA QUE BAJAR EL NAVEGADOR AL 90 %: DESDE 1201 PX ESE 90 % SE APLICA DESDE EL CSS.
+  //EN TABLETAS Y MÓVILES QUEDA EN 1, ASÍ QUE EL RESPONSIVE SIGUE IGUAL.
+  --zoom-sitio: 1;
   color-scheme: light;
   font-family: Arial, Helvetica, sans-serif;
+}
+
+@media (min-width: 1201px) {
+  :root { --zoom-sitio: .9; }
 }
 
 * {
