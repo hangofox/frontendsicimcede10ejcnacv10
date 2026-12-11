@@ -1,0 +1,49 @@
+<div class="modal-formulario" *ngIf="inclusionesSegurosLineasBlancasForm">
+
+  <div class="alerta-eliminar" *ngIf="banderaCrudEliminar">
+    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    Esta acción eliminará la inclusión de seguro. ¿Desea continuar?
+  </div>
+
+  <form [formGroup]="inclusionesSegurosLineasBlancasForm" (ngSubmit)="guardarModificar()">
+
+    <div class="form-seccion">
+      <div class="seccion-titulo">Aseguramiento de equipo de línea blanca</div>
+      <div class="form-grid">
+        <div class="form-group form-group-ancho">
+          <label>Aseguramiento de equipo de línea blanca</label>
+          <input type="text" [value]="aseguramientoLineaBlanca.numeroSeguroAseguramientoLineaBlanca" disabled>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-seccion">
+      <div class="seccion-titulo">Datos de la inclusión de seguro</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Fecha de iniciación (*)</label>
+          <input type="datetime-local" formControlName="fechaHMSIniciacionInclusionSeguroLineaBlanca">
+          <small class="campo-error" *ngIf="campoInvalido('fechaHMSIniciacionInclusionSeguroLineaBlanca')">Ingrese la fecha.</small>
+        </div>
+        <div class="form-group">
+          <label>Fecha de finalización (*)</label>
+          <input type="datetime-local" formControlName="fechaHMSFinalizacionInclusionSeguroLineaBlanca">
+          <small class="campo-error" *ngIf="campoInvalido('fechaHMSFinalizacionInclusionSeguroLineaBlanca')">Ingrese la fecha.</small>
+        </div>
+        <div class="form-group form-group-ancho">
+          <label>Descripción de la inclusión</label>
+          <textarea rows="3" formControlName="descripcionInclusionSeguroLineaBlanca"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-acciones">
+      <button type="button" class="btn-titulo-sistema btn-secundario" (click)="closeModal()">Cancelar</button>
+      <button type="submit" class="btn-titulo-sistema btn-primario" *ngIf="banderaCrudGuardar || banderaCrudModificar" [disabled]="inclusionesSegurosLineasBlancasForm.invalid">
+        {{ banderaCrudGuardar ? 'Guardar' : 'Modificar' }}
+      </button>
+      <button type="button" class="btn-titulo-sistema btn-peligro" *ngIf="banderaCrudEliminar" (click)="confirmarEliminar()">Eliminar</button>
+    </div>
+
+  </form>
+</div>

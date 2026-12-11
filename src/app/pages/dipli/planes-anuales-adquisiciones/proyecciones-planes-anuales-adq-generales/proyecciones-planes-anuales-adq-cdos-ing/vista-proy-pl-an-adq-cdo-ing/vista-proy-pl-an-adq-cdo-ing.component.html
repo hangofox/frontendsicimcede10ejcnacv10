@@ -1,0 +1,74 @@
+<div class="vista-proy-pl-an-adq-cdo-ing" *ngIf="proyeccionPlanAnualAdqCdoIngData as registro">
+
+  <div class="perfil-cabecera">
+    <div class="avatar">
+      <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
+    </div>
+    <div>
+      <h3 class="perfil-nombre">{{ registro.nombreProyeccionPlanAnualAdqCdoIng }}</h3>
+      <p class="perfil-tipo">{{ registro.infraestructuraDTO.denominacionInfraestructura }}</p>
+    </div>
+  </div>
+
+  <div class="vista-seccion">
+    <div class="seccion-titulo">Datos de la proyección de mantenimiento de comando de ingenieros</div>
+    <div class="datos-grid">
+      <div class="dato-grupo dato-grupo-ancho">
+        <span class="dato-label">Nombre de la proyección</span>
+        <span class="dato-valor">{{ registro.nombreProyeccionPlanAnualAdqCdoIng || '-' }}</span>
+      </div>
+      <div class="dato-grupo">
+        <span class="dato-label">Valor solicitado</span>
+        <span class="dato-valor">{{ formatearValor(registro.valorSolicitadoProyeccionPlanAnualAdqCdoIng) }}</span>
+      </div>
+      <div class="dato-grupo">
+        <span class="dato-label">Destinación del mantenimiento</span>
+        <span class="dato-valor">{{ registro.destinacionMantenimientoCdoIngDTO.nombreDestinacionMantenimientoCdoIng }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="vista-seccion">
+    <div class="seccion-titulo">Infraestructura</div>
+    <div class="datos-grid">
+      <div class="dato-grupo">
+        <span class="dato-label">N.° de inventario de la infraestructura</span>
+        <span class="dato-valor">{{ registro.infraestructuraDTO.numeroInventarioInfraestructura || '-' }}</span>
+      </div>
+      <div class="dato-grupo">
+        <span class="dato-label">Denominación de la infraestructura</span>
+        <span class="dato-valor">{{ registro.infraestructuraDTO.denominacionInfraestructura || '-' }}</span>
+      </div>
+      <div class="dato-grupo">
+        <span class="dato-label">Unidad militar</span>
+        <span class="dato-valor">{{ registro.infraestructuraDTO.unidadMilitarDTO.siglaoAcronimoUnidadMilitar || '-' }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="vista-seccion">
+    <div class="seccion-titulo">Proyección general</div>
+    <div class="datos-grid">
+      <div class="dato-grupo dato-grupo-ancho">
+        <span class="dato-label">Proyección general</span>
+        <span class="dato-valor">{{ registro.proyeccionPlanAnualAdqGeneralDTO.nombreProyeccionPlanAnualAdqGeneral }}</span>
+      </div>
+      <div class="dato-grupo dato-grupo-ancho">
+        <span class="dato-label">Detalle</span>
+        <span class="dato-valor">{{ 'Plan anual de adquisiciones' }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="vista-seccion">
+    <div class="seccion-titulo">Registros asociados a la proyección de mantenimiento de comando de ingenieros</div>
+    <div class="datos-grid">
+      <app-vista-asociados etiqueta="Documentos anexos de cotizaciones" descripcion="documentos anexos de cotizaciones" [cantidad]="cantidadDocAnexCotizProyPlAnAdqCdosIng" [conChulo]="false" />
+    </div>
+  </div>
+
+  <div class="vista-acciones">
+    <button type="button" class="btn-titulo-sistema btn-secundario" (click)="closeModal()">Cerrar</button>
+  </div>
+
+</div>

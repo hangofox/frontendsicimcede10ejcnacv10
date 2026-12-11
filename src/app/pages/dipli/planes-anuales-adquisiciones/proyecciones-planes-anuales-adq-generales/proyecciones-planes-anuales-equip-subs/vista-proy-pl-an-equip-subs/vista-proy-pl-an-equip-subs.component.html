@@ -1,0 +1,82 @@
+<div class="vista-proy-pl-an-equip-subs" *ngIf="proyeccionPlanAnualEquipSubsData as registro">
+
+  <div class="perfil-cabecera">
+    <div class="avatar">
+      <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    </div>
+    <div>
+      <h3 class="perfil-nombre">{{ registro.nombreProyeccionPlanAnualEquipSubs }}</h3>
+      <p class="perfil-tipo">{{ registro.equipoIngenieroDTO.denominacionEquipoIngeniero }}</p>
+    </div>
+  </div>
+
+  <div class="vista-seccion">
+    <div class="seccion-titulo">Datos de la proyección de bienes y servicios de equipos de ingenieros</div>
+    <div class="datos-grid">
+      <div class="dato-grupo dato-grupo-ancho">
+        <span class="dato-label">Nombre de la proyección</span>
+        <span class="dato-valor">{{ registro.nombreProyeccionPlanAnualEquipSubs || '-' }}</span>
+      </div>
+      <div class="dato-grupo">
+        <span class="dato-label">Nombre y número del rubro</span>
+        <span class="dato-valor">{{ registro.nombreYNumeroRubroProyeccionPlanAnualEquipSubs || '-' }}</span>
+      </div>
+      <div class="dato-grupo">
+        <span class="dato-label">Valor solicitado</span>
+        <span class="dato-valor">{{ formatearValor(registro.valorSolicitadoProyeccionPlanAnualEquipSubs) }}</span>
+      </div>
+      <div class="dato-grupo dato-grupo-ancho">
+        <span class="dato-label">Bien o servicio</span>
+        <span class="dato-valor">{{ registro.nombreBienOServicioProyeccionPlanAnualEquipSubs || '-' }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="vista-seccion">
+    <div class="seccion-titulo">Equipo de ingenieros</div>
+    <div class="datos-grid">
+      <div class="dato-grupo">
+        <span class="dato-label">N.° de inventario del equipo</span>
+        <span class="dato-valor">{{ registro.equipoIngenieroDTO.numeroInventarioEquipoIngeniero || '-' }}</span>
+      </div>
+      <div class="dato-grupo">
+        <span class="dato-label">Denominación del equipo</span>
+        <span class="dato-valor">{{ registro.equipoIngenieroDTO.denominacionEquipoIngeniero || '-' }}</span>
+      </div>
+      <div class="dato-grupo">
+        <span class="dato-label">Unidad militar</span>
+        <span class="dato-valor">{{ registro.equipoIngenieroDTO.unidadMilitarDTO.siglaoAcronimoUnidadMilitar || '-' }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="vista-seccion">
+    <div class="seccion-titulo">Proyección general</div>
+    <div class="datos-grid">
+      <div class="dato-grupo dato-grupo-ancho">
+        <span class="dato-label">Proyección general</span>
+        <span class="dato-valor">{{ registro.proyeccionPlanAnualAdqGeneralDTO.nombreProyeccionPlanAnualAdqGeneral }}</span>
+      </div>
+      <div class="dato-grupo dato-grupo-ancho">
+        <span class="dato-label">Detalle</span>
+        <span class="dato-valor">{{ 'Plan anual de adquisiciones' }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOS DOCUMENTOS AÚN NO SE CARGAN DESDE EL FORMULARIO: NO HAY CARPETA PARA ELLOS EN LOS PARÁMETROS DEL SISTEMA -->
+  <div class="vista-seccion">
+    <div class="seccion-titulo">Documentos anexos</div>
+    <div class="datos-grid">
+      <div class="dato-grupo">
+        <span class="dato-label">Plan de necesidades</span>
+        <span class="dato-valor">{{ registro.nombreArchivoDocumentoAnexoProyPlAnNecEquipSubs || 'Sin documento anexo' }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="vista-acciones">
+    <button type="button" class="btn-titulo-sistema btn-secundario" (click)="closeModal()">Cerrar</button>
+  </div>
+
+</div>

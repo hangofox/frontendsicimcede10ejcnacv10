@@ -184,8 +184,57 @@ export const routes: Routes = [
         path: 'dipli',
         children: [
           { path: '', loadComponent: () => import('./pages/dipli/dipli.component').then(m => m.DipliComponent), title: 'DIPLI | SICIM' },
-          { path: 'piscinas-infraestructuras/listado-piscinas-infraestructuras', loadComponent: () => import('./pages/dipli/piscinas-infraestructuras/listado-piscinas-infraestructuras/listado-piscinas-infraestructuras.component').then(m => m.ListadoPiscinasInfraestructurasComponent), title: 'Piscinas | SICIM' },
-          { path: 'piscinas-infraestructuras', redirectTo: 'piscinas-infraestructuras/listado-piscinas-infraestructuras', pathMatch: 'full' }
+          //ÁREAS DE DIPLI CON SUS OPCIONES DENTRO (MISMO ESQUEMA DE DINCO). LAS TABLAS HIJAS SE ABREN CON LOS BOTONES DEL LISTADO DE SU TABLA PADRE.
+          {
+            path: 'planes-anuales-adquisiciones',
+            children: [
+              { path: '', loadComponent: () => import('./pages/dipli/planes-anuales-adquisiciones/planes-anuales-adquisiciones.component').then(m => m.PlanesAnualesAdquisicionesComponent), title: 'Planes anuales de adquisiciones | SICIM' },
+              { path: 'proyecciones-planes-anuales-adq-generales/listado-proy-pl-an-adq-generales', loadComponent: () => import('./pages/dipli/planes-anuales-adquisiciones/proyecciones-planes-anuales-adq-generales/listado-proy-pl-an-adq-generales/listado-proy-pl-an-adq-generales.component').then(m => m.ListadoProyPlAnAdqGeneralesComponent), title: 'Proyecciones generales por vigencia | SICIM' },
+              { path: 'proyecciones-planes-anuales-adq-generales', redirectTo: 'proyecciones-planes-anuales-adq-generales/listado-proy-pl-an-adq-generales', pathMatch: 'full' },
+              { path: 'proyecciones-planes-anuales-arrendamientos/listado-proy-pl-an-arrendamientos', loadComponent: () => import('./pages/dipli/planes-anuales-adquisiciones/proyecciones-planes-anuales-arrendamientos/listado-proy-pl-an-arrendamientos/listado-proy-pl-an-arrendamientos.component').then(m => m.ListadoProyPlAnArrendamientosComponent), title: 'Proyecciones de arrendamientos | SICIM' },
+              { path: 'proyecciones-planes-anuales-arrendamientos', redirectTo: 'proyecciones-planes-anuales-arrendamientos/listado-proy-pl-an-arrendamientos', pathMatch: 'full' }
+            ]
+          },
+          {
+            path: 'proyecciones-anuales-funcionamiento',
+            children: [
+              { path: '', loadComponent: () => import('./pages/dipli/proyecciones-anuales-funcionamiento/proyecciones-anuales-funcionamiento.component').then(m => m.ProyeccionesAnualesFuncionamientoComponent), title: 'Proyecciones anuales de funcionamiento | SICIM' },
+              { path: 'historial-proyecciones-anuales-adq-papelerias/listado-hist-proy-an-adq-papelerias', loadComponent: () => import('./pages/dipli/proyecciones-anuales-funcionamiento/historial-proyecciones-anuales-adq-papelerias/listado-hist-proy-an-adq-papelerias/listado-hist-proy-an-adq-papelerias.component').then(m => m.ListadoHistProyAnAdqPapeleriasComponent), title: 'Historial de proyecciones anuales de adquisiciones de papelerías | SICIM' },
+              { path: 'historial-proyecciones-anuales-adq-papelerias', redirectTo: 'historial-proyecciones-anuales-adq-papelerias/listado-hist-proy-an-adq-papelerias', pathMatch: 'full' },
+              { path: 'historial-proyecciones-anuales-adq-serv-public/listado-hist-proy-an-adq-serv-public', loadComponent: () => import('./pages/dipli/proyecciones-anuales-funcionamiento/historial-proyecciones-anuales-adq-serv-public/listado-hist-proy-an-adq-serv-public/listado-hist-proy-an-adq-serv-public.component').then(m => m.ListadoHistProyAnAdqServPublicComponent), title: 'Historial de proyecciones anuales de servicios públicos | SICIM' },
+              { path: 'historial-proyecciones-anuales-adq-serv-public', redirectTo: 'historial-proyecciones-anuales-adq-serv-public/listado-hist-proy-an-adq-serv-public', pathMatch: 'full' },
+              { path: 'historial-proyecciones-anuales-aseos-limp-infraest/listado-hist-proy-an-aseos-limp-infraest', loadComponent: () => import('./pages/dipli/proyecciones-anuales-funcionamiento/historial-proyecciones-anuales-aseos-limp-infraest/listado-hist-proy-an-aseos-limp-infraest/listado-hist-proy-an-aseos-limp-infraest.component').then(m => m.ListadoHistProyAnAseosLimpInfraestComponent), title: 'Historial de proyecciones anuales de aseos y limpiezas de infraestructuras | SICIM' },
+              { path: 'historial-proyecciones-anuales-aseos-limp-infraest', redirectTo: 'historial-proyecciones-anuales-aseos-limp-infraest/listado-hist-proy-an-aseos-limp-infraest', pathMatch: 'full' },
+              { path: 'historial-proyecciones-anuales-multas-y-sancionatorias/listado-hist-proy-an-multas-y-sanc', loadComponent: () => import('./pages/dipli/proyecciones-anuales-funcionamiento/historial-proyecciones-anuales-multas-y-sancionatorias/listado-hist-proy-an-multas-y-sanc/listado-hist-proy-an-multas-y-sanc.component').then(m => m.ListadoHistProyAnMultasYSancComponent), title: 'Historial de proyecciones anuales de multas y sancionatorias | SICIM' },
+              { path: 'historial-proyecciones-anuales-multas-y-sancionatorias', redirectTo: 'historial-proyecciones-anuales-multas-y-sancionatorias/listado-hist-proy-an-multas-y-sanc', pathMatch: 'full' }
+            ]
+          },
+          {
+            path: 'seguros-soat',
+            children: [
+              { path: '', loadComponent: () => import('./pages/dipli/seguros-soat/seguros-soat.component').then(m => m.SegurosSoatComponent), title: 'Seguros y SOAT | SICIM' },
+              { path: 'proyecciones-seguros-infraestructuras/listado-proy-seguros-infraestructuras', loadComponent: () => import('./pages/dipli/seguros-soat/proyecciones-seguros-infraestructuras/listado-proy-seguros-infraestructuras/listado-proy-seguros-infraestructuras.component').then(m => m.ListadoProySegurosInfraestructurasComponent), title: 'Proyecciones de seguros de infraestructuras | SICIM' },
+              { path: 'proyecciones-seguros-infraestructuras', redirectTo: 'proyecciones-seguros-infraestructuras/listado-proy-seguros-infraestructuras', pathMatch: 'full' },
+              { path: 'aseguramientos-equipos-ingenieros/listado-aseguramientos-equipos-ingenieros', loadComponent: () => import('./pages/dipli/seguros-soat/aseguramientos-equipos-ingenieros/listado-aseguramientos-equipos-ingenieros/listado-aseguramientos-equipos-ingenieros.component').then(m => m.ListadoAseguramientosEquiposIngenierosComponent), title: 'Aseguramientos de equipos de ingenieros | SICIM' },
+              { path: 'aseguramientos-equipos-ingenieros', redirectTo: 'aseguramientos-equipos-ingenieros/listado-aseguramientos-equipos-ingenieros', pathMatch: 'full' },
+              { path: 'aseguramientos-lineas-blancas/listado-aseguramientos-lineas-blancas', loadComponent: () => import('./pages/dipli/seguros-soat/aseguramientos-lineas-blancas/listado-aseguramientos-lineas-blancas/listado-aseguramientos-lineas-blancas.component').then(m => m.ListadoAseguramientosLineasBlancasComponent), title: 'Aseguramientos de equipos de línea blanca | SICIM' },
+              { path: 'aseguramientos-lineas-blancas', redirectTo: 'aseguramientos-lineas-blancas/listado-aseguramientos-lineas-blancas', pathMatch: 'full' },
+              { path: 'proyecciones-soats-lineas-blancas/listado-proy-soats-lineas-blancas', loadComponent: () => import('./pages/dipli/seguros-soat/proyecciones-soats-lineas-blancas/listado-proy-soats-lineas-blancas/listado-proy-soats-lineas-blancas.component').then(m => m.ListadoProySoatsLineasBlancasComponent), title: 'Proyecciones de SOAT de equipos de línea blanca | SICIM' },
+              { path: 'proyecciones-soats-lineas-blancas', redirectTo: 'proyecciones-soats-lineas-blancas/listado-proy-soats-lineas-blancas', pathMatch: 'full' }
+            ]
+          },
+          {
+            //PISCINAS: ÁREA DE DIPLI CON SUS OPCIONES DENTRO (EL HISTORIAL DE QUÍMICOS SE ABRE DESDE EL LISTADO DE PISCINAS).
+            path: 'piscinas',
+            children: [
+              { path: '', loadComponent: () => import('./pages/dipli/piscinas/piscinas.component').then(m => m.PiscinasComponent), title: 'Piscinas | SICIM' },
+              { path: 'piscinas-infraestructuras/listado-piscinas-infraestructuras', loadComponent: () => import('./pages/dipli/piscinas/piscinas-infraestructuras/listado-piscinas-infraestructuras/listado-piscinas-infraestructuras.component').then(m => m.ListadoPiscinasInfraestructurasComponent), title: 'Piscinas de infraestructuras | SICIM' },
+              { path: 'piscinas-infraestructuras', redirectTo: 'piscinas-infraestructuras/listado-piscinas-infraestructuras', pathMatch: 'full' }
+            ]
+          },
+          //RUTA ANTERIOR DE PISCINAS (ANTES DE UBICARLA EN SU ÁREA): REDIRIGE A LA NUEVA.
+          { path: 'piscinas-infraestructuras/listado-piscinas-infraestructuras', redirectTo: 'piscinas/piscinas-infraestructuras/listado-piscinas-infraestructuras', pathMatch: 'full' },
+          { path: 'piscinas-infraestructuras', redirectTo: 'piscinas/piscinas-infraestructuras/listado-piscinas-infraestructuras', pathMatch: 'full' }
         ]
       },
       {

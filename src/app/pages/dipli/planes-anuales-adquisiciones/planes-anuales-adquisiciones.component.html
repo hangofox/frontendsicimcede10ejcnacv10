@@ -1,0 +1,21 @@
+<!-- Aquí irán el piñón de DIPLI (regresa a DIPLI) y el piñón de Planes Anuales de Adquisiciones, como en las áreas de DINCO.
+     Mientras se crean, van en texto simple en la misma posición. -->
+<div class="dipli-escena" aria-label="Planes Anuales de Adquisiciones">
+  <a class="dipli-escena__dipli" routerLink="/dipli" aria-label="Ir a DIPLI">DIPLI</a>
+  <h1 class="dipli-escena__titulo">Planes Anuales de Adquisiciones</h1>
+</div>
+
+<section class="page-card dipli-area-opciones" aria-label="Opciones de Planes Anuales de Adquisiciones">
+  <ul>
+    @for (opcion of opciones; track opcion.titulo) {
+      <li>
+        @if (opcion.ruta) {
+          <a [routerLink]="opcion.ruta">{{ opcion.titulo }}</a>
+        } @else {
+          <!-- Aún sin componente: se enlazará cuando exista. -->
+          <a role="link" aria-disabled="true">{{ opcion.titulo }}</a>
+        }
+      </li>
+    }
+  </ul>
+</section>

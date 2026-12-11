@@ -1,0 +1,45 @@
+//MISMOS ESTILOS DEL HISTORIAL DE PROYECCIONES DE MUNICIONES ESPECIALES (LISTADO BASE, CONTEXTO Y MODALES INTERNOS):
+@use '../../../../../dinco/gestion-desminado/municiones-especiales/historial-proyecc-munic-espec/listado-hist-proyecc-munic-espec/listado-hist-proyecc-munic-espec.component';
+
+.celda-texto-largo {
+  min-width: 220px;
+  white-space: pre-line;
+}
+
+//COLUMNAS DE REGISTROS ASOCIADOS (MISMOS ESTILOS DEL LISTADO DE MUNICIONES ESPECIALES):
+.celda-asociados { text-align: center !important; }
+
+.asociados-si {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #16a34a;
+  font-weight: 800;
+}
+
+.asociados-cantidad {
+  min-width: 18px;
+  padding: 1px 6px;
+  border-radius: 10px;
+  background: #dcfce7;
+  color: #15803d;
+  font-size: 12px;
+}
+
+.asociados-no {
+  color: var(--sicim-gray);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.asociados-cargando { color: var(--sicim-gray); }
+
+//LA TABLA HIJA DE ESTA TABLA HIJA SE ABRE ENCIMA DEL MODAL INTERNO:
+.modal-caja-historial { max-width: 1100px; }
+
+//BOTÓN DE LAS TABLAS HIJAS: MISMO TRATAMIENTO QUE EL BOTÓN DE HISTORIAL DE MUNICIONES ESPECIALES (COLOR PROPIO AL PASAR EL CURSOR):
+.btn-accion.btn-asociados:hover:not(:disabled) {
+  background: #1d4ed8;
+  color: #fff;
+  border-color: #1d4ed8;
+}

@@ -1,0 +1,18 @@
+//MISMOS ESTILOS DEL LISTADO DE MUNICIONES ESPECIALES (BARRA, TABLA, PAGINACIÓN, MODALES, TOAST, BADGES Y COLUMNAS DE REGISTROS ASOCIADOS):
+@use '../../../../dinco/gestion-desminado/municiones-especiales/listado-municiones-especiales/listado-municiones-especiales.component';
+
+.panel-hist-proy-an-adq-serv-public {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.celda-numero {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.celda-texto-largo {
+  min-width: 220px;
+  white-space: pre-line;
+}

@@ -35,11 +35,11 @@ export class RutaNavegacionComponent {
     { initialValue: [] as NivelRutaNavegacion[] }
   );
 
-  /** Solo se muestra dentro de DIGEI y DINCO y a partir del tercer nivel, es
+  /** Solo se muestra dentro de DIGEI, DINCO y DIPLI y a partir del tercer nivel, es
       decir, en los listados (DIGEI » Módulo » Listado, DINCO » Gestión de
-      Desminado » Caninos). En DIGEI, DINCO y en las páginas de entrada de los
+      Desminado » Caninos, DIPLI » Seguros y SOAT » Listado). En DIGEI, DINCO, DIPLI y en las páginas de entrada de los
       módulos (Gestión del Riesgo, Gestión de Desminado...) no aparece. */
-  private static readonly MODULOS_CON_RUTA = new Set(['/digei', '/dinco']);
+  private static readonly MODULOS_CON_RUTA = new Set(['/digei', '/dinco', '/dipli']);
 
   readonly visible = computed(() => {
     const niveles = this.niveles();

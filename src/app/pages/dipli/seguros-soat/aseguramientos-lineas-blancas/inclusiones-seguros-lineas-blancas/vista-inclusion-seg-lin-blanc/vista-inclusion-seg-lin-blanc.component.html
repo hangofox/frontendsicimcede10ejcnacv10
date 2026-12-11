@@ -1,0 +1,49 @@
+<div class="vista-inclusion-seg-lin-blanc" *ngIf="inclusionSeguroLineaBlancaData as registro">
+
+  <div class="perfil-cabecera">
+    <div class="avatar">
+      <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+    </div>
+    <div>
+      <h3 class="perfil-nombre">{{ 'Inclusión del ' + formatearFecha(registro.fechaHMSIniciacionInclusionSeguroLineaBlanca) }}</h3>
+      <p class="perfil-tipo">{{ registro.aseguramientoLineaBlancaDTO.numeroSeguroAseguramientoLineaBlanca }}</p>
+    </div>
+  </div>
+
+  <div class="vista-seccion">
+    <div class="seccion-titulo">Datos de la inclusión de seguro</div>
+    <div class="datos-grid">
+      <div class="dato-grupo">
+        <span class="dato-label">Fecha de iniciación</span>
+        <span class="dato-valor">{{ formatearFecha(registro.fechaHMSIniciacionInclusionSeguroLineaBlanca) }}</span>
+      </div>
+      <div class="dato-grupo">
+        <span class="dato-label">Fecha de finalización</span>
+        <span class="dato-valor">{{ formatearFecha(registro.fechaHMSFinalizacionInclusionSeguroLineaBlanca) }}</span>
+      </div>
+      <div class="dato-grupo dato-grupo-ancho">
+        <span class="dato-label">Descripción de la inclusión</span>
+        <span class="dato-valor">{{ registro.descripcionInclusionSeguroLineaBlanca || '-' }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="vista-seccion">
+    <div class="seccion-titulo">Aseguramiento de equipo de línea blanca</div>
+    <div class="datos-grid">
+      <div class="dato-grupo dato-grupo-ancho">
+        <span class="dato-label">Aseguramiento de equipo de línea blanca</span>
+        <span class="dato-valor">{{ registro.aseguramientoLineaBlancaDTO.numeroSeguroAseguramientoLineaBlanca }}</span>
+      </div>
+      <div class="dato-grupo dato-grupo-ancho">
+        <span class="dato-label">Detalle</span>
+        <span class="dato-valor">{{ registro.aseguramientoLineaBlancaDTO.equipoIngenieroDTO.denominacionEquipoIngeniero }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="vista-acciones">
+    <button type="button" class="btn-titulo-sistema btn-secundario" (click)="closeModal()">Cerrar</button>
+  </div>
+
+</div>

@@ -1,0 +1,99 @@
+<div class="modal-formulario" *ngIf="proyeccionesPlanesAnualesPozosForm">
+
+  <div class="alerta-eliminar" *ngIf="banderaCrudEliminar">
+    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    Esta acción eliminará la proyección de pozo. ¿Desea continuar?
+  </div>
+
+  <form [formGroup]="proyeccionesPlanesAnualesPozosForm" (ngSubmit)="guardarModificar()">
+
+    <div class="form-seccion">
+      <div class="seccion-titulo">Proyección general</div>
+      <div class="form-grid">
+        <div class="form-group form-group-ancho">
+          <label>Proyección general</label>
+          <input type="text" [value]="proyeccionPlanAnualAdqGeneral.nombreProyeccionPlanAnualAdqGeneral" disabled>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-seccion">
+      <div class="seccion-titulo">Infraestructura</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>N.° de inventario de la infraestructura (*)</label>
+          <!-- [?] ABRE EL MICROLISTADO; LA CAJA ES DE SOLO LECTURA -->
+          <div class="fila-seleccion">
+            <button type="button" class="btn-cargar-seleccion" title="Cargar la infraestructura desde su listado." [disabled]="banderaCrudEliminar" (click)="abrirMicrolistadoInfraestructuras()">?</button>
+            <input type="text" formControlName="numeroInventarioInfraestructura" placeholder="Seleccione con [?]" readonly>
+          </div>
+          <small class="campo-error" *ngIf="campoInvalido('numeroInventarioInfraestructura')">Seleccione la infraestructura.</small>
+        </div>
+        <div class="form-group">
+          <label>Denominación de la infraestructura</label>
+          <input type="text" [value]="infraestructuraSeleccionada?.denominacionInfraestructura || ''" placeholder="Se toma de la selección" disabled>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-seccion">
+      <div class="seccion-titulo">Datos de la proyección de pozo</div>
+      <div class="form-grid">
+        <div class="form-group form-group-ancho">
+          <label>Nombre de la proyección (*)</label>
+          <input type="text" formControlName="nombreProyeccionPlanAnualPozo" placeholder="Ej. MANTENIMIENTO DE POZO PROFUNDO 2026">
+          <small class="campo-error" *ngIf="campoInvalido('nombreProyeccionPlanAnualPozo')">Este campo es obligatorio.</small>
+        </div>
+        <div class="form-group">
+          <label>Nombre y número del rubro (*)</label>
+          <input type="text" formControlName="nombreYNumeroRubroProyeccionPlanAnualPozo" placeholder="Ej. A-02-02-02-008 MANTENIMIENTO">
+          <small class="campo-error" *ngIf="campoInvalido('nombreYNumeroRubroProyeccionPlanAnualPozo')">Este campo es obligatorio.</small>
+        </div>
+        <div class="form-group">
+          <label>Valor solicitado (*)</label>
+          <input type="text" inputmode="decimal" formControlName="valorSolicitadoProyeccionPlanAnualPozo" placeholder="Ej. 3500000">
+          <small class="campo-error" *ngIf="campoInvalido('valorSolicitadoProyeccionPlanAnualPozo')">Obligatorio. Solo números, sin puntos de miles (hasta dos decimales con punto).</small>
+        </div>
+        <div class="form-group form-group-ancho">
+          <label>Bien o servicio (*)</label>
+          <input type="text" formControlName="nombreBienOServicioProyeccionPlanAnualPozo" placeholder="Ej. LIMPIEZA Y DESINFECCIÓN DEL POZO">
+          <small class="campo-error" *ngIf="campoInvalido('nombreBienOServicioProyeccionPlanAnualPozo')">Este campo es obligatorio.</small>
+        </div>
+        <div class="form-group">
+          <label>Tipo de mantenimiento del pozo (*)</label>
+          <select formControlName="tipoMantenimientoPozoSeleccionado">
+            <option value="">-- Seleccione --</option>
+            <option *ngFor="let item of tiposMantenimientosPozos" [value]="item.idTipoMantenimientoPozo">{{ item.nombreTipoMantenimientoPozo }}</option>
+          </select>
+          <small class="campo-error" *ngIf="campoInvalido('tipoMantenimientoPozoSeleccionado')">Seleccione una opción.</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-acciones">
+      <button type="button" class="btn-titulo-sistema btn-secundario" (click)="closeModal()">Cancelar</button>
+      <button type="submit" class="btn-titulo-sistema btn-primario" *ngIf="banderaCrudGuardar || banderaCrudModificar" [disabled]="proyeccionesPlanesAnualesPozosForm.invalid || !infraestructuraSeleccionada">
+        {{ banderaCrudGuardar ? 'Guardar' : 'Modificar' }}
+      </button>
+      <button type="button" class="btn-titulo-sistema btn-peligro" *ngIf="banderaCrudEliminar" (click)="confirmarEliminar()">Eliminar</button>
+    </div>
+
+  </form>
+</div>
+
+<!-- MICROLISTADO DE INFRAESTRUCTURA, SOBRE EL FORMULARIO -->
+@if (modalMicrolistadoInfraestructurasVisible) {
+  <div class="modal-interno-microlistado" (click)="cerrarMicrolistadoInfraestructuras()">
+    <div class="modal-caja-microlistado" (click)="$event.stopPropagation()">
+      <div class="modal-header-microlistado">
+        <h3>Seleccione la infraestructura</h3>
+        <button type="button" class="modal-cerrar-microlistado" (click)="cerrarMicrolistadoInfraestructuras()">×</button>
+      </div>
+      <div class="modal-cuerpo-microlistado">
+        <app-microlistado-infraestructuras
+          (seleccionarInfraestructura)="infraestructuraSeleccionadaDelMicrolistado($event)"
+          (cerrarModal)="cerrarMicrolistadoInfraestructuras()" />
+      </div>
+    </div>
+  </div>
+}

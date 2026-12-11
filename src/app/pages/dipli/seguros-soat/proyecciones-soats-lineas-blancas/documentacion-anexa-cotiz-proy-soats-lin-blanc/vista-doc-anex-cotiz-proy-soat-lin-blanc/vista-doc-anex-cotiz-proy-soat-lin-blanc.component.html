@@ -1,0 +1,52 @@
+<div class="vista-doc-anex-cotiz-proy-soat-lin-blanc" *ngIf="documentacionAnexaCotizProySoatLinBlancData as registro">
+
+  <div class="perfil-cabecera">
+    <div class="avatar">
+      <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+    </div>
+    <div>
+      <h3 class="perfil-nombre">{{ registro.nombreDocumentoAnexoCotizProySoatLinBlanc }}</h3>
+      <p class="perfil-tipo">{{ registro.proyeccionSoatLineaBlancaDTO.equipoIngenieroDTO.denominacionEquipoIngeniero }}</p>
+    </div>
+  </div>
+
+  <div class="vista-seccion">
+    <div class="seccion-titulo">Datos del documento anexo de cotización</div>
+    <div class="datos-grid">
+      <div class="dato-grupo dato-grupo-ancho">
+        <span class="dato-label">Nombre del documento</span>
+        <span class="dato-valor">{{ registro.nombreDocumentoAnexoCotizProySoatLinBlanc || '-' }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="vista-seccion">
+    <div class="seccion-titulo">Proyección de SOAT</div>
+    <div class="datos-grid">
+      <div class="dato-grupo dato-grupo-ancho">
+        <span class="dato-label">Proyección de SOAT</span>
+        <span class="dato-valor">{{ registro.proyeccionSoatLineaBlancaDTO.equipoIngenieroDTO.denominacionEquipoIngeniero }}</span>
+      </div>
+      <div class="dato-grupo dato-grupo-ancho">
+        <span class="dato-label">Detalle</span>
+        <span class="dato-valor">{{ 'Inventario ' + registro.proyeccionSoatLineaBlancaDTO.equipoIngenieroDTO.numeroInventarioEquipoIngeniero }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOS DOCUMENTOS AÚN NO SE CARGAN DESDE EL FORMULARIO: NO HAY CARPETA PARA ELLOS EN LOS PARÁMETROS DEL SISTEMA -->
+  <div class="vista-seccion">
+    <div class="seccion-titulo">Documentos anexos</div>
+    <div class="datos-grid">
+      <div class="dato-grupo">
+        <span class="dato-label">Archivo de la cotización</span>
+        <span class="dato-valor">{{ registro.nombreArchivoDocumentoAnexoCotizProySoatLinBlanc || 'Sin documento anexo' }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="vista-acciones">
+    <button type="button" class="btn-titulo-sistema btn-secundario" (click)="closeModal()">Cerrar</button>
+  </div>
+
+</div>

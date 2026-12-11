@@ -1,0 +1,25 @@
+//MISMOS ESTILOS DEL LISTADO DE MUNICIONES ESPECIALES (BARRA, TABLA, PAGINACIÓN, MODALES, TOAST, BADGES Y COLUMNAS DE REGISTROS ASOCIADOS):
+@use '../../../../dinco/gestion-desminado/municiones-especiales/listado-municiones-especiales/listado-municiones-especiales.component';
+
+.panel-proy-soats-lineas-blancas {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.celda-numero {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.celda-texto-largo {
+  min-width: 220px;
+  white-space: pre-line;
+}
+
+//BOTÓN DE LAS TABLAS HIJAS: MISMO TRATAMIENTO QUE EL BOTÓN DE HISTORIAL DE MUNICIONES ESPECIALES (COLOR PROPIO AL PASAR EL CURSOR):
+.btn-accion.btn-asociados:hover:not(:disabled) {
+  background: #1d4ed8;
+  color: #fff;
+  border-color: #1d4ed8;
+}

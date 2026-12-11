@@ -1,0 +1,58 @@
+<div class="vista-hist-proy-an-multa-y-sanc" *ngIf="historialProyeccionAnualMultaYSancionatoriaData as registro">
+
+  <div class="perfil-cabecera">
+    <div class="avatar">
+      <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="3" x2="12" y2="21"/><path d="M5 7h14"/><path d="M5 7l-3 7h6z"/><path d="M19 7l-3 7h6z"/><line x1="8" y1="21" x2="16" y2="21"/></svg>
+    </div>
+    <div>
+      <h3 class="perfil-nombre">{{ registro.numRegHistorialProyeccionAnualMultaYSancionatoria }}</h3>
+      <p class="perfil-tipo">{{ registro.denominacionAutoAmbientalHistProyAnMultYSanc }}</p>
+    </div>
+  </div>
+
+  <div class="vista-seccion">
+    <div class="seccion-titulo">Datos de la proyección de multa o sancionatoria</div>
+    <div class="datos-grid">
+      <div class="dato-grupo">
+        <span class="dato-label">N.° de registro</span>
+        <span class="dato-valor">{{ registro.numRegHistorialProyeccionAnualMultaYSancionatoria || '-' }}</span>
+      </div>
+      <div class="dato-grupo">
+        <span class="dato-label">N.° del auto ambiental</span>
+        <span class="dato-valor">{{ registro.numeroAutoAmbientalHistProyAnMultYSanc || '-' }}</span>
+      </div>
+      <div class="dato-grupo dato-grupo-ancho">
+        <span class="dato-label">Denominación del auto ambiental</span>
+        <span class="dato-valor">{{ registro.denominacionAutoAmbientalHistProyAnMultYSanc || '-' }}</span>
+      </div>
+      <div class="dato-grupo">
+        <span class="dato-label">Valor presupuestal</span>
+        <span class="dato-valor">{{ formatearValor(registro.valorPresupuestalHistProyAnMultYSanc) }}</span>
+      </div>
+      <div class="dato-grupo">
+        <span class="dato-label">Unidad militar</span>
+        <span class="dato-valor">{{ registro.unidadMilitarDTO.siglaoAcronimoUnidadMilitar + ' — ' + registro.unidadMilitarDTO.nombreUnidadMilitar }}</span>
+      </div>
+      <div class="dato-grupo dato-grupo-ancho">
+        <span class="dato-label">Observaciones del auto ambiental</span>
+        <span class="dato-valor">{{ registro.observacionesAutoAmbientalHistProyAnMultYSanc || '-' }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOS DOCUMENTOS AÚN NO SE CARGAN DESDE EL FORMULARIO: NO HAY CARPETA PARA ELLOS EN LOS PARÁMETROS DEL SISTEMA -->
+  <div class="vista-seccion">
+    <div class="seccion-titulo">Documentos anexos</div>
+    <div class="datos-grid">
+      <div class="dato-grupo">
+        <span class="dato-label">Auto ambiental</span>
+        <span class="dato-valor">{{ registro.nombreArchivoDocumentoAnexoHistProyAnMultYSanc || 'Sin documento anexo' }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="vista-acciones">
+    <button type="button" class="btn-titulo-sistema btn-secundario" (click)="closeModal()">Cerrar</button>
+  </div>
+
+</div>

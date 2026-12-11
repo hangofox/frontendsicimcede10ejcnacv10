@@ -1,0 +1,68 @@
+<div class="vista-hist-proy-an-aseo-limp-infraest" *ngIf="historialProyeccionAnualAseoLimpInfraestData as registro">
+
+  <div class="perfil-cabecera">
+    <div class="avatar">
+      <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l7-7"/><path d="M14 4l6 6-7 7-6-6z"/></svg>
+    </div>
+    <div>
+      <h3 class="perfil-nombre">{{ registro.numRegHistorialProyeccionAnualAseoLimpInfraest }}</h3>
+      <p class="perfil-tipo">{{ registro.infraestructuraDTO.denominacionInfraestructura }}</p>
+    </div>
+  </div>
+
+  <div class="vista-seccion">
+    <div class="seccion-titulo">Datos de la proyección de aseo y limpieza</div>
+    <div class="datos-grid">
+      <div class="dato-grupo">
+        <span class="dato-label">N.° de registro</span>
+        <span class="dato-valor">{{ registro.numRegHistorialProyeccionAnualAseoLimpInfraest || '-' }}</span>
+      </div>
+      <div class="dato-grupo">
+        <span class="dato-label">Valor del contrato</span>
+        <span class="dato-valor">{{ formatearValor(registro.valorContratoHistorialProyeccionAnualAseoLimpInfraest) }}</span>
+      </div>
+      <div class="dato-grupo">
+        <span class="dato-label">N.° de personas del servicio</span>
+        <span class="dato-valor">{{ registro.numeroPersonalHumanoHistProyAnAseoLimpInfraest || '-' }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="vista-seccion">
+    <div class="seccion-titulo">Infraestructura</div>
+    <div class="datos-grid">
+      <div class="dato-grupo">
+        <span class="dato-label">N.° de inventario de la infraestructura</span>
+        <span class="dato-valor">{{ registro.infraestructuraDTO.numeroInventarioInfraestructura || '-' }}</span>
+      </div>
+      <div class="dato-grupo">
+        <span class="dato-label">Denominación de la infraestructura</span>
+        <span class="dato-valor">{{ registro.infraestructuraDTO.denominacionInfraestructura || '-' }}</span>
+      </div>
+      <div class="dato-grupo">
+        <span class="dato-label">Unidad militar</span>
+        <span class="dato-valor">{{ registro.infraestructuraDTO.unidadMilitarDTO.siglaoAcronimoUnidadMilitar || '-' }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOS DOCUMENTOS AÚN NO SE CARGAN DESDE EL FORMULARIO: NO HAY CARPETA PARA ELLOS EN LOS PARÁMETROS DEL SISTEMA -->
+  <div class="vista-seccion">
+    <div class="seccion-titulo">Documentos anexos</div>
+    <div class="datos-grid">
+      <div class="dato-grupo">
+        <span class="dato-label">Contrato</span>
+        <span class="dato-valor">{{ registro.nombreArchivoDocumentoAnexoContratHistProyAnAseoLimpInfraest || 'Sin documento anexo' }}</span>
+      </div>
+      <div class="dato-grupo">
+        <span class="dato-label">Cotización</span>
+        <span class="dato-valor">{{ registro.nombreArchivoDocumentoAnexoCotizHistProyAnAseoLimpInfraest || 'Sin documento anexo' }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="vista-acciones">
+    <button type="button" class="btn-titulo-sistema btn-secundario" (click)="closeModal()">Cerrar</button>
+  </div>
+
+</div>

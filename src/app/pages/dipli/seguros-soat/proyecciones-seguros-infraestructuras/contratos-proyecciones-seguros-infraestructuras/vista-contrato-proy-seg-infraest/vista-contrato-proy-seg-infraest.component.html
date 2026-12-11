@@ -1,0 +1,57 @@
+<div class="vista-contrato-proy-seg-infraest" *ngIf="contratoProyeccionSeguroInfraestructuraData as registro">
+
+  <div class="perfil-cabecera">
+    <div class="avatar">
+      <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="13" y2="16"/></svg>
+    </div>
+    <div>
+      <h3 class="perfil-nombre">{{ registro.numeroContratoSeguroInfraestructura }}</h3>
+      <p class="perfil-tipo">{{ registro.tipoContratoSeguroInfraestructuraDTO.nombreTipoContratoSeguroInfraestructura }}</p>
+    </div>
+  </div>
+
+  <div class="vista-seccion">
+    <div class="seccion-titulo">Datos del contrato de seguro</div>
+    <div class="datos-grid">
+      <div class="dato-grupo">
+        <span class="dato-label">N.° del contrato</span>
+        <span class="dato-valor">{{ registro.numeroContratoSeguroInfraestructura || '-' }}</span>
+      </div>
+      <div class="dato-grupo">
+        <span class="dato-label">Fecha del contrato</span>
+        <span class="dato-valor">{{ formatearFecha(registro.fechaHMSContratoProyeccionSeguroInfraestructura) }}</span>
+      </div>
+      <div class="dato-grupo">
+        <span class="dato-label">Tipo de contrato</span>
+        <span class="dato-valor">{{ registro.tipoContratoSeguroInfraestructuraDTO.nombreTipoContratoSeguroInfraestructura }}</span>
+      </div>
+      <div class="dato-grupo">
+        <span class="dato-label">Tipo de responsabilidad contractual</span>
+        <span class="dato-valor">{{ registro.tipoResponsabilidadContractualDTO.nombreTipoResponsabilidadContractual }}</span>
+      </div>
+      <div class="dato-grupo dato-grupo-ancho">
+        <span class="dato-label">Descripción del contrato</span>
+        <span class="dato-valor">{{ registro.descripcionContratoProyeccionSeguroInfraestructura || '-' }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="vista-seccion">
+    <div class="seccion-titulo">Proyección de seguro de infraestructura</div>
+    <div class="datos-grid">
+      <div class="dato-grupo dato-grupo-ancho">
+        <span class="dato-label">Proyección de seguro de infraestructura</span>
+        <span class="dato-valor">{{ registro.proyeccionSeguroInfraestructuraDTO.infraestructuraDTO.denominacionInfraestructura }}</span>
+      </div>
+      <div class="dato-grupo dato-grupo-ancho">
+        <span class="dato-label">Detalle</span>
+        <span class="dato-valor">{{ 'Inventario ' + registro.proyeccionSeguroInfraestructuraDTO.infraestructuraDTO.numeroInventarioInfraestructura }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="vista-acciones">
+    <button type="button" class="btn-titulo-sistema btn-secundario" (click)="closeModal()">Cerrar</button>
+  </div>
+
+</div>

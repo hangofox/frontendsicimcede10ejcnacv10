@@ -1,0 +1,93 @@
+//MISMOS ESTILOS DEL FORMULARIO DE MUNICIONES ESPECIALES (SECCIONES, GRILLA, CAMPOS, MENSAJES DE ERROR, ALERTA Y BOTONES):
+@use '../../../../../dinco/gestion-desminado/municiones-especiales/add-upd-del-municion-especial/add-upd-del-municion-especial.component';
+
+//[?] + CAJA DE SOLO LECTURA Y VENTANA DEL MICROLISTADO: MISMOS ESTILOS DEL FORMULARIO DE PROYECCIONES DE TÉCNICO-MECÁNICAS DE DINCO.
+//LOS DEMÁS FORMULARIOS DE DIPLI CON MICROLISTADO REUTILIZAN ESTE ARCHIVO:
+.fila-seleccion {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+
+  //SE DEJA readonly Y NO disabled PARA QUE EL CAMPO SIGA SIENDO OBLIGATORIO EN EL FORMULARIO:
+  input {
+    flex: 1 1 auto;
+    min-width: 0;
+    background: var(--sicim-soft);
+    color: var(--sicim-gray);
+    cursor: not-allowed;
+
+    &:focus { outline: none; border-color: var(--sicim-border); box-shadow: none; }
+    &::placeholder { color: var(--sicim-gray); }
+  }
+}
+
+/* BOTÓN QUE ABRE EL MICROLISTADO */
+.btn-cargar-seleccion {
+  width: 34px;
+  min-height: 34px;
+  flex: 0 0 auto;
+  border: 1px solid var(--sicim-border);
+  border-radius: 4px;
+  background: var(--sicim-black);
+  color: var(--sicim-white);
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color .15s ease;
+
+  &:hover:not(:disabled) { background: #333; }
+  &:focus-visible { outline: 2px solid var(--sicim-focus); outline-offset: 1px; }
+  &:disabled { opacity: .35; cursor: not-allowed; }
+}
+
+//VENTANA DEL MICROLISTADO: VA ENCIMA DE LOS MODALES DEL LISTADO (z-index 1000 Y 1100):
+.modal-interno-microlistado {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 60px 16px;
+  overflow-y: auto;
+  background: rgba(22, 22, 22, .58);
+}
+
+.modal-caja-microlistado {
+  width: 100%;
+  max-width: 1040px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--sicim-white);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, .3);
+}
+
+.modal-header-microlistado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--sicim-border);
+  background: var(--sicim-soft);
+
+  h3 { margin: 0; font-size: 14px; font-weight: 800; text-transform: uppercase; color: var(--sicim-black); }
+}
+
+.modal-cerrar-microlistado {
+  padding: 4px 8px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--sicim-gray);
+  font-size: 18px;
+  cursor: pointer;
+
+  &:hover { background: rgba(179, 38, 30, .1); color: #b3261e; }
+}
+
+.modal-cuerpo-microlistado {
+  padding: 18px;
+  max-height: 75vh;
+  overflow-y: auto;
+}

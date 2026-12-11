@@ -1,0 +1,97 @@
+<div class="modal-formulario" *ngIf="aseguramientosLineasBlancasForm">
+
+  <div class="alerta-eliminar" *ngIf="banderaCrudEliminar">
+    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    Esta acción eliminará el aseguramiento de equipo de línea blanca. ¿Desea continuar?
+  </div>
+
+  <form [formGroup]="aseguramientosLineasBlancasForm" (ngSubmit)="guardarModificar()">
+
+    <div class="form-seccion">
+      <div class="seccion-titulo">Equipo de ingenieros</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>N.° de inventario del equipo (*)</label>
+          <!-- [?] ABRE EL MICROLISTADO; LA CAJA ES DE SOLO LECTURA -->
+          <div class="fila-seleccion">
+            <button type="button" class="btn-cargar-seleccion" title="Cargar el equipo de ingenieros desde su listado." [disabled]="banderaCrudEliminar" (click)="abrirMicrolistadoEquiposIngenieros()">?</button>
+            <input type="text" formControlName="numeroInventarioEquipoIngeniero" placeholder="Seleccione con [?]" readonly>
+          </div>
+          <small class="campo-error" *ngIf="campoInvalido('numeroInventarioEquipoIngeniero')">Seleccione el equipo de ingenieros.</small>
+        </div>
+        <div class="form-group">
+          <label>Denominación del equipo</label>
+          <input type="text" [value]="equipoIngenieroSeleccionado?.denominacionEquipoIngeniero || ''" placeholder="Se toma de la selección" disabled>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-seccion">
+      <div class="seccion-titulo">Datos del aseguramiento de equipo de línea blanca</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>N.° del seguro (*)</label>
+          <input type="text" formControlName="numeroSeguroAseguramientoLineaBlanca" placeholder="Ej. PÓLIZA 5060708">
+          <small class="campo-error" *ngIf="campoInvalido('numeroSeguroAseguramientoLineaBlanca')">Este campo es obligatorio.</small>
+        </div>
+        <div class="form-group">
+          <label>Aseguradora (*)</label>
+          <select formControlName="aseguradoraSeleccionado">
+            <option value="">-- Seleccione --</option>
+            <option *ngFor="let item of aseguradoras" [value]="item.idAseguradora">{{ item.nombreAseguradora }}</option>
+          </select>
+          <small class="campo-error" *ngIf="campoInvalido('aseguradoraSeleccionado')">Seleccione una opción.</small>
+        </div>
+        <div class="form-group">
+          <label>Tipo de responsabilidad contractual (*)</label>
+          <select formControlName="tipoResponsabilidadContractualSeleccionado">
+            <option value="">-- Seleccione --</option>
+            <option *ngFor="let item of tiposResponsabilidadesContractuales" [value]="item.idTipoResponsabilidadContractual">{{ item.nombreTipoResponsabilidadContractual }}</option>
+          </select>
+          <small class="campo-error" *ngIf="campoInvalido('tipoResponsabilidadContractualSeleccionado')">Seleccione una opción.</small>
+        </div>
+        <div class="form-group">
+          <label>Fecha de iniciación (*)</label>
+          <input type="datetime-local" formControlName="fechaHMSIniciacionAseguramientoLineaBlanca">
+          <small class="campo-error" *ngIf="campoInvalido('fechaHMSIniciacionAseguramientoLineaBlanca')">Ingrese la fecha.</small>
+        </div>
+        <div class="form-group">
+          <label>Fecha de finalización (*)</label>
+          <input type="datetime-local" formControlName="fechaHMSFinalizacionAseguramientoLineaBlanca">
+          <small class="campo-error" *ngIf="campoInvalido('fechaHMSFinalizacionAseguramientoLineaBlanca')">Ingrese la fecha.</small>
+        </div>
+        <div class="form-group">
+          <label>Valor solicitado (*)</label>
+          <input type="text" inputmode="decimal" formControlName="valorSolicitadoAseguramientoLineaBlanca" placeholder="Ej. 3500000">
+          <small class="campo-error" *ngIf="campoInvalido('valorSolicitadoAseguramientoLineaBlanca')">Obligatorio. Solo números, sin puntos de miles (hasta dos decimales con punto).</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-acciones">
+      <button type="button" class="btn-titulo-sistema btn-secundario" (click)="closeModal()">Cancelar</button>
+      <button type="submit" class="btn-titulo-sistema btn-primario" *ngIf="banderaCrudGuardar || banderaCrudModificar" [disabled]="aseguramientosLineasBlancasForm.invalid || !equipoIngenieroSeleccionado">
+        {{ banderaCrudGuardar ? 'Guardar' : 'Modificar' }}
+      </button>
+      <button type="button" class="btn-titulo-sistema btn-peligro" *ngIf="banderaCrudEliminar" (click)="confirmarEliminar()">Eliminar</button>
+    </div>
+
+  </form>
+</div>
+
+<!-- MICROLISTADO DE EQUIPO DE INGENIEROS, SOBRE EL FORMULARIO -->
+@if (modalMicrolistadoEquiposIngenierosVisible) {
+  <div class="modal-interno-microlistado" (click)="cerrarMicrolistadoEquiposIngenieros()">
+    <div class="modal-caja-microlistado" (click)="$event.stopPropagation()">
+      <div class="modal-header-microlistado">
+        <h3>Seleccione el equipo de ingenieros</h3>
+        <button type="button" class="modal-cerrar-microlistado" (click)="cerrarMicrolistadoEquiposIngenieros()">×</button>
+      </div>
+      <div class="modal-cuerpo-microlistado">
+        <app-microlistado-equipos-ingenieros
+          (seleccionarEquipoIngeniero)="equipoIngenieroSeleccionadoDelMicrolistado($event)"
+          (cerrarModal)="cerrarMicrolistadoEquiposIngenieros()" />
+      </div>
+    </div>
+  </div>
+}

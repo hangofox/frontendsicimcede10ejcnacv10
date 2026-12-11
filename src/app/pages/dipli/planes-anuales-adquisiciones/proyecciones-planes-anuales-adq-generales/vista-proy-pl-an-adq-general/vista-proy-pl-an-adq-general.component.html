@@ -1,0 +1,39 @@
+<div class="vista-proy-pl-an-adq-general" *ngIf="proyeccionPlanAnualAdqGeneralData as registro">
+
+  <div class="perfil-cabecera">
+    <div class="avatar">
+      <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+    </div>
+    <div>
+      <h3 class="perfil-nombre">{{ registro.nombreProyeccionPlanAnualAdqGeneral }}</h3>
+      <p class="perfil-tipo">{{ 'Plan anual de adquisiciones' }}</p>
+    </div>
+  </div>
+
+  <div class="vista-seccion">
+    <div class="seccion-titulo">Datos de la proyección general</div>
+    <div class="datos-grid">
+      <div class="dato-grupo dato-grupo-ancho">
+        <span class="dato-label">Nombre de la proyección (vigencia)</span>
+        <span class="dato-valor">{{ registro.nombreProyeccionPlanAnualAdqGeneral || '-' }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="vista-seccion">
+    <div class="seccion-titulo">Registros asociados a la proyección general</div>
+    <div class="datos-grid">
+      <app-vista-asociados etiqueta="Mantenimientos de comandos de ingenieros" descripcion="proyecciones de mantenimientos de comandos de ingenieros" [cantidad]="cantidadProyPlAnAdqCdosIng" [conChulo]="false" />
+      <app-vista-asociados etiqueta="Infraestructuras" descripcion="proyecciones de infraestructuras" [cantidad]="cantidadProyPlAnAdqInfraest" [conChulo]="false" />
+      <app-vista-asociados etiqueta="Equipos fijos de ingenieros" descripcion="proyecciones de equipos fijos de ingenieros" [cantidad]="cantidadProyPlAnAdqEquipFijIng" [conChulo]="false" />
+      <app-vista-asociados etiqueta="Bienes y servicios de equipos de ingenieros" descripcion="proyecciones de bienes y servicios de equipos de ingenieros" [cantidad]="cantidadProyPlAnEquipSubs" [conChulo]="false" />
+      <app-vista-asociados etiqueta="Pozos" descripcion="proyecciones de pozos" [cantidad]="cantidadProyPlAnPozos" [conChulo]="false" />
+      <app-vista-asociados etiqueta="Aseguramientos de bienes" descripcion="proyecciones de aseguramientos de bienes" [cantidad]="cantidadProyPlAnAsegBienes" [conChulo]="false" />
+    </div>
+  </div>
+
+  <div class="vista-acciones">
+    <button type="button" class="btn-titulo-sistema btn-secundario" (click)="closeModal()">Cerrar</button>
+  </div>
+
+</div>

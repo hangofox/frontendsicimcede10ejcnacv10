@@ -1,0 +1,100 @@
+<div class="modal-formulario" *ngIf="historialesProyeccionesAnualesAdqServPublicForm">
+
+  <div class="alerta-eliminar" *ngIf="banderaCrudEliminar">
+    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    Esta acción eliminará el pago de servicio público. ¿Desea continuar?
+  </div>
+
+  <form [formGroup]="historialesProyeccionesAnualesAdqServPublicForm" (ngSubmit)="guardarModificar()">
+
+    <div class="form-seccion">
+      <div class="seccion-titulo">Infraestructura</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>N.° de inventario de la infraestructura (*)</label>
+          <!-- [?] ABRE EL MICROLISTADO; LA CAJA ES DE SOLO LECTURA -->
+          <div class="fila-seleccion">
+            <button type="button" class="btn-cargar-seleccion" title="Cargar la infraestructura desde su listado." [disabled]="banderaCrudEliminar" (click)="abrirMicrolistadoInfraestructuras()">?</button>
+            <input type="text" formControlName="numeroInventarioInfraestructura" placeholder="Seleccione con [?]" readonly>
+          </div>
+          <small class="campo-error" *ngIf="campoInvalido('numeroInventarioInfraestructura')">Seleccione la infraestructura.</small>
+        </div>
+        <div class="form-group">
+          <label>Denominación de la infraestructura</label>
+          <input type="text" [value]="infraestructuraSeleccionada?.denominacionInfraestructura || ''" placeholder="Se toma de la selección" disabled>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-seccion">
+      <div class="seccion-titulo">Datos del pago de servicio público</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>N.° de registro (*)</label>
+          <input type="text" formControlName="numRegHistorialProyeccionAnualAdqServPublic" placeholder="Ej. SP-2026-001">
+          <small class="campo-error" *ngIf="campoInvalido('numRegHistorialProyeccionAnualAdqServPublic')">Este campo es obligatorio.</small>
+        </div>
+        <div class="form-group">
+          <label>Tipo de servicio público (*)</label>
+          <select formControlName="tipoServicioPublicoSeleccionado">
+            <option value="">-- Seleccione --</option>
+            <option *ngFor="let item of tiposServiciosPublicos" [value]="item.idTipoServicioPublico">{{ item.nombreTipoServicioPublico }}</option>
+          </select>
+          <small class="campo-error" *ngIf="campoInvalido('tipoServicioPublicoSeleccionado')">Seleccione una opción.</small>
+        </div>
+        <div class="form-group">
+          <label>Valor total del pago (*)</label>
+          <input type="text" inputmode="decimal" formControlName="valorTotalHistorialPagoAnualAdqServPublic" placeholder="Ej. 3500000">
+          <small class="campo-error" *ngIf="campoInvalido('valorTotalHistorialPagoAnualAdqServPublic')">Obligatorio. Solo números, sin puntos de miles (hasta dos decimales con punto).</small>
+        </div>
+        <div class="form-group">
+          <label>Fecha del pago (*)</label>
+          <input type="datetime-local" formControlName="fechaHMSHistorialPagoAnualAdqServPublic">
+          <small class="campo-error" *ngIf="campoInvalido('fechaHMSHistorialPagoAnualAdqServPublic')">Ingrese la fecha.</small>
+        </div>
+        <div class="form-group">
+          <label>Teléfono</label>
+          <input type="text" formControlName="telefonoHistorialPagoAnualAdqServPublic" placeholder="Ej. 6015551234">
+        </div>
+        <div class="form-group">
+          <label>Móvil</label>
+          <input type="text" formControlName="movilHistorialPagoAnualAdqServPublic" placeholder="Ej. 3001234567">
+        </div>
+        <div class="form-group">
+          <label>Unidad militar (*)</label>
+          <select formControlName="unidadMilitarSeleccionado">
+            <option value="">-- Seleccione --</option>
+            <option *ngFor="let item of unidadesMilitares" [value]="item.idUnidadMilitar">{{ item.siglaoAcronimoUnidadMilitar + ' — ' + item.nombreUnidadMilitar }}</option>
+          </select>
+          <small class="campo-error" *ngIf="campoInvalido('unidadMilitarSeleccionado')">Seleccione una opción.</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-acciones">
+      <button type="button" class="btn-titulo-sistema btn-secundario" (click)="closeModal()">Cancelar</button>
+      <button type="submit" class="btn-titulo-sistema btn-primario" *ngIf="banderaCrudGuardar || banderaCrudModificar" [disabled]="historialesProyeccionesAnualesAdqServPublicForm.invalid || !infraestructuraSeleccionada">
+        {{ banderaCrudGuardar ? 'Guardar' : 'Modificar' }}
+      </button>
+      <button type="button" class="btn-titulo-sistema btn-peligro" *ngIf="banderaCrudEliminar" (click)="confirmarEliminar()">Eliminar</button>
+    </div>
+
+  </form>
+</div>
+
+<!-- MICROLISTADO DE INFRAESTRUCTURA, SOBRE EL FORMULARIO -->
+@if (modalMicrolistadoInfraestructurasVisible) {
+  <div class="modal-interno-microlistado" (click)="cerrarMicrolistadoInfraestructuras()">
+    <div class="modal-caja-microlistado" (click)="$event.stopPropagation()">
+      <div class="modal-header-microlistado">
+        <h3>Seleccione la infraestructura</h3>
+        <button type="button" class="modal-cerrar-microlistado" (click)="cerrarMicrolistadoInfraestructuras()">×</button>
+      </div>
+      <div class="modal-cuerpo-microlistado">
+        <app-microlistado-infraestructuras
+          (seleccionarInfraestructura)="infraestructuraSeleccionadaDelMicrolistado($event)"
+          (cerrarModal)="cerrarMicrolistadoInfraestructuras()" />
+      </div>
+    </div>
+  </div>
+}

@@ -1,0 +1,68 @@
+<div class="vista-aseguramiento-equipo-ingeniero" *ngIf="aseguramientoEquipoIngenieroData as registro">
+
+  <div class="perfil-cabecera">
+    <div class="avatar">
+      <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    </div>
+    <div>
+      <h3 class="perfil-nombre">{{ registro.numeroSeguroAseguramientoEquipoIngeniero }}</h3>
+      <p class="perfil-tipo">{{ registro.equipoIngenieroDTO.denominacionEquipoIngeniero }}</p>
+    </div>
+  </div>
+
+  <div class="vista-seccion">
+    <div class="seccion-titulo">Datos del aseguramiento de equipo de ingenieros</div>
+    <div class="datos-grid">
+      <div class="dato-grupo">
+        <span class="dato-label">N.° del seguro</span>
+        <span class="dato-valor">{{ registro.numeroSeguroAseguramientoEquipoIngeniero || '-' }}</span>
+      </div>
+      <div class="dato-grupo">
+        <span class="dato-label">Aseguradora</span>
+        <span class="dato-valor">{{ registro.aseguradoraDTO.nombreAseguradora }}</span>
+      </div>
+      <div class="dato-grupo">
+        <span class="dato-label">Fecha de iniciación</span>
+        <span class="dato-valor">{{ formatearFecha(registro.fechaHMSIniciacionAseguramientoEquipoIngeniero) }}</span>
+      </div>
+      <div class="dato-grupo">
+        <span class="dato-label">Fecha de finalización</span>
+        <span class="dato-valor">{{ formatearFecha(registro.fechaHMSFinalizacionAseguramientoEquipoIngeniero) }}</span>
+      </div>
+      <div class="dato-grupo">
+        <span class="dato-label">Valor solicitado</span>
+        <span class="dato-valor">{{ formatearValor(registro.valorSolicitadoAseguramientoEquipoIngeniero) }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="vista-seccion">
+    <div class="seccion-titulo">Equipo de ingenieros</div>
+    <div class="datos-grid">
+      <div class="dato-grupo">
+        <span class="dato-label">N.° de inventario del equipo</span>
+        <span class="dato-valor">{{ registro.equipoIngenieroDTO.numeroInventarioEquipoIngeniero || '-' }}</span>
+      </div>
+      <div class="dato-grupo">
+        <span class="dato-label">Denominación del equipo</span>
+        <span class="dato-valor">{{ registro.equipoIngenieroDTO.denominacionEquipoIngeniero || '-' }}</span>
+      </div>
+      <div class="dato-grupo">
+        <span class="dato-label">Unidad militar</span>
+        <span class="dato-valor">{{ registro.equipoIngenieroDTO.unidadMilitarDTO.siglaoAcronimoUnidadMilitar || '-' }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="vista-seccion">
+    <div class="seccion-titulo">Registros asociados al aseguramiento de equipo de ingenieros</div>
+    <div class="datos-grid">
+      <app-vista-asociados etiqueta="Inclusiones de seguros" descripcion="inclusiones de seguros" [cantidad]="cantidadInclusionesSegEquipIng" [conChulo]="false" />
+    </div>
+  </div>
+
+  <div class="vista-acciones">
+    <button type="button" class="btn-titulo-sistema btn-secundario" (click)="closeModal()">Cerrar</button>
+  </div>
+
+</div>
